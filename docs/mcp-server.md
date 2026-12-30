@@ -206,7 +206,7 @@ server in a launcher that prints banners or progress to stdout.
 | Analysis document  | per artifact    | Canonical repository-analysis schema              |
 | System analysis    | per artifact    | Canonical cross-service system schema             |
 | Policy results     | per artifact    | Evaluated architecture-policy schema              |
-| TypeScript MCP SDK | `2.0.0`         | Pinned server transport implementation            |
+| TypeScript MCP SDK | `2.3.0`         | Pinned server transport implementation            |
 
 Equal-looking semantic-version values do not couple these contracts. Each domain has
 its own constant and changes only for changes to that contract.

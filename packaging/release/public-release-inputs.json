@@ -19,17 +19,17 @@
     {
       "path": "package.json",
       "bytes": 5139,
-      "sha256": "64aba67c1e2b4bb03f0b54a70baec861b88c45c3432712fffa874e8502688a23"
+      "sha256": "f3907f782b8ec2f6a2c2e7073e90515084e1452f04c68278807d39126b455c4e"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "bytes": 57,
-      "sha256": "88800fe0bc1d524bb3775296c7925e83fe8e0f778db1f2fe74f07912682bf87f"
+      "bytes": 194,
+      "sha256": "acfecf316bba345ea9825ffe389a24fc34d735a292e76c480a25c438bcd74a5f"
     },
     {
       "path": "pnpm-lock.yaml",
-      "bytes": 77600,
-      "sha256": "73322e1761fdc41ef5c53a35e113e992e8481e2d22a2763c08ca7b229c045bd3"
+      "bytes": 77516,
+      "sha256": "1ce20656075ada818900750329d1662641f58c6718db95a54ed42d90de58c630"
     },
     {
       "path": "CHANGELOG.md",
@@ -43,13 +43,13 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 3212,
-      "sha256": "dc0f7c97f415f1195726b93ef45c18c3b2816ca7498076688c741b27ab271928"
+      "bytes": 3180,
+      "sha256": "5fabc56b59e0df662468b8ee3dbe797b1ff5375a5254c662b897a06b918945f4"
     },
     {
       "path": "docs/legal/dependency-license-inventory.json",
-      "bytes": 73975,
-      "sha256": "455f21afecf2505bf997b0ddfc26f3d538e0f8ec8cd59c43e791e5107416b434"
+      "bytes": 73612,
+      "sha256": "3a3d0337f61116fe57c6ef57d9b9741b01451b706c6d3ff5b86aa1a7892b4895"
     },
     {
       "path": "docs/legal/redistribution-audit.md",
@@ -69,12 +69,12 @@
     {
       "path": "packaging/npm/public-package-contents.json",
       "bytes": 55165,
-      "sha256": "c2a96e2f176de835f69f41ca7c37019ad2604aaafccbe7b3db04b035c3908b1b"
+      "sha256": "1052b421bf2233108f9e8bbb2a348d653c1f7e8b4d65a957b7314c64cbeb43ea"
     },
     {
       "path": "packaging/npm/runtime-contract.json",
       "bytes": 2316,
-      "sha256": "bb1cf9e010fbb99e5f8b3ce275a2eabedd95d574b421f721a6e0d3dae8d9953b"
+      "sha256": "bfcfecd938eb78ae3dbf7513b11db920550987d4245a99e2b1d1c14190f071b9"
     },
     {
       "path": "packaging/npm/clean-room-contract.json",
@@ -84,7 +84,7 @@
     {
       "path": "packaging/npm/clean-room-install-report.json",
       "bytes": 7202,
-      "sha256": "9ef508eaa8d68a4e389841732d35606c8168654917aa023018f5e76be8d6e0f2"
+      "sha256": "5b3425d697733d27631109b3639d1a7d7e7a76b3a226fe295521cd312c079974"
     },
     {
       "path": "packaging/release/provider-artifact-contract.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "packaging/release/reproducible-artifacts.json",
-      "bytes": 7696,
-      "sha256": "c3d1d3a8e1af6b7d0d753d44813c8e943251d43feaf8731869a1fc5e0883539e"
+      "bytes": 7703,
+      "sha256": "65523ba388f8063b3ad9abaa7bb4ea64ee84d984bc9d029e32a175f98315bc94"
     },
     {
       "path": "packaging/release/release-integrity-policy.json",
@@ -113,13 +113,13 @@
     },
     {
       "path": "packaging/release/dependency-vulnerability-report.json",
-      "bytes": 979,
-      "sha256": "97e7b5ebbe922db3ea92bb598c2191108f837c3676fad70046fb6954158efb6f"
+      "bytes": 3686,
+      "sha256": "985a2f3ccbd70dfd69edcb142f30100223e5e306243d21f1dd2b6f87b4d57191"
     },
     {
       "path": "packaging/release/source-dependencies.cdx.json",
-      "bytes": 79642,
-      "sha256": "794a60269deff02851a048b1208cf19e3889722276c1fbfdf0bb533ea60096fb"
+      "bytes": 79275,
+      "sha256": "ec5901b92f396573e57d2f806b3aeea743c2293ce0ad586c50c56d8fdc456b23"
     },
     {
       "path": "scripts/audit-dependencies.mjs",
@@ -148,8 +148,8 @@
     },
     {
       "path": "scripts/verify-package-install.mjs",
-      "bytes": 44014,
-      "sha256": "e32e0bb49bdb0b4f3ee481f8ee8864bef4c62f932afd6ce695d344df47ae3ab0"
+      "bytes": 44382,
+      "sha256": "33c5cd6f18b1d4f3d197103953df5dc9516604b494eb43c4f4a160095f853f46"
     },
     {
       "path": "scripts/verify-package-runtime.mjs",
@@ -158,13 +158,13 @@
     },
     {
       "path": "scripts/verify-provider-artifacts.mjs",
-      "bytes": 11074,
-      "sha256": "cad896d74b70e3b2604bbf905dc4d76b84f788d0657919111ce82c71b5cf5491"
+      "bytes": 11289,
+      "sha256": "dc7533890ed1d9501453e84e79c7117bd13ecf94e125594fe22112c84e98c409"
     },
     {
       "path": "scripts/release-candidate.mjs",
-      "bytes": 12246,
-      "sha256": "f71fe9539afc97689d711651e98851a7273eae698e3f9ee2ab38a6e9f43d944b"
+      "bytes": 12392,
+      "sha256": "1e304b2c35548806d60385bac0359c4e3117a30814ee3ed8e341211ab567106c"
     },
     {
       "path": "scripts/release-dry-run.mjs",
@@ -228,16 +228,16 @@
     }
   ],
   "providerFingerprints": {
-    "githubAction": "sha256:4901856acce0c7118362d39ac73ae38a5e6d43454e805c7cc134297eae6fdf95",
-    "gitlab": "sha256:00ed4805ddde5aaec2e1705add0af6a8aee8159b5ae7faa4f78e438882d3589c"
+    "githubAction": "sha256:80e4f5cba927544b8e412ae4f82c80749f369cf10f9cdfc792d9320fa260b0d9",
+    "gitlab": "sha256:59d496d8295d00ad63a69258e651f6c8bf49ef2e783224fd5db540304d805cec"
   },
   "npmArchive": {
     "filename": "fakrulauzaie-api-intel-0.1.0-alpha.1.tgz",
     "fileCount": 271,
-    "packedBytes": 432404,
-    "unpackedBytes": 2354002,
-    "shasum": "b9711c01d9e8b3b590db41165591e8d3617f58a7",
-    "integrity": "sha512-9JSLnDqtBy7zmVWlGXCK454yt6qoE12oCDdVBYqaDaMK4xHX8n/wU7xzHeN9mruFDB4+kO1LHCFoA2dt1xjUHQ=="
+    "packedBytes": 432392,
+    "unpackedBytes": 2353655,
+    "shasum": "086404c28dbfef7d652777f699ec809690827330",
+    "integrity": "sha512-zrp2DWD2vcshdVbLwP4xNrudnjmFIIzxGkpMNzy9Mxh4rL813/tzl5LW6TwsQpAguKkmaYhoVEdGhFgJMJHdvQ=="
   },
   "qualification": {
     "sbomScope": "source_build_and_package_manager_runtime_dependencies",

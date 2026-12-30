@@ -1557,8 +1557,8 @@ function inProcessEventTargetsMatch(interaction, handler) {
     return match(0, 0);
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.1.5/node_modules/zod/v4/classic/schemas.js + 10 modules
-var schemas = __webpack_require__(286);
+// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/schemas.js + 13 modules
+var schemas = __webpack_require__(522);
 ;// CONCATENATED MODULE: ./src/model/assertions.ts
 const ASSERTION_STATUSES = ['resolved', 'ambiguous', 'unresolved', 'unsupported'];
 const ASSERTION_PREDICATES_V1 = [
@@ -1963,15 +1963,15 @@ const POLICY_REASON_CODES = [
 
 
 
-const severitySchema = schemas/* enum */.k5(POLICY_SEVERITIES);
-const unknownOptionsSchema = schemas/* object */.Ik({ onUnknown: severitySchema }).strict();
-const diagnosticOptionsSchema = schemas/* object */.Ik({
-    minimumSeverity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES),
+const severitySchema = schemas/* enum */.k5n(POLICY_SEVERITIES);
+const unknownOptionsSchema = schemas/* object */.Ikc({ onUnknown: severitySchema }).strict();
+const diagnosticOptionsSchema = schemas/* object */.Ikc({
+    minimumSeverity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES),
     onUnknown: severitySchema.optional(),
 })
     .strict();
-const setting = (options) => schemas/* union */.KC([severitySchema, schemas/* tuple */.PV([severitySchema, options])]);
-const policyRuleSettingsSchema = schemas/* object */.Ik({
+const setting = (options) => schemas/* union */.KCZ([severitySchema, schemas/* tuple */.PVZ([severitySchema, options])]);
+const policyRuleSettingsSchema = schemas/* object */.Ikc({
     'no-repository-access-in-controller': setting(unknownOptionsSchema).optional(),
     'require-guard-on-write-endpoint': setting(unknownOptionsSchema).optional(),
     'require-complete-write-trace': setting(unknownOptionsSchema).optional(),
@@ -1984,9 +1984,9 @@ const policyRuleSettingsSchema = schemas/* object */.Ik({
     .strict()
     .refine((rules) => Object.keys(rules).length > 0, 'At least one policy rule is required.')
     .meta({ minProperties: 1 });
-const policyConfigurationSchema = schemas/* object */.Ik({
-    $schema: schemas/* string */.Yj().min(1).optional(),
-    version: schemas/* literal */.eu(model_POLICY_CONFIGURATION_VERSION),
+const policyConfigurationSchema = schemas/* object */.Ikc({
+    $schema: schemas/* string */.YjP().min(1).optional(),
+    version: schemas/* literal */.euz(model_POLICY_CONFIGURATION_VERSION),
     rules: policyRuleSettingsSchema,
 })
     .strict();
@@ -2019,11 +2019,11 @@ function normalizePolicyConfiguration(input) {
         rules: normalizePolicyRuleSettings(parsed.rules),
     };
 }
-const normalizedPolicyRuleConfigurationSchema = schemas/* object */.Ik({
-    ruleId: schemas/* enum */.k5(POLICY_RULE_IDS),
-    severity: schemas/* enum */.k5(POLICY_SEVERITIES),
-    onUnknown: schemas/* enum */.k5(POLICY_SEVERITIES),
-    minimumSeverity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES).optional(),
+const normalizedPolicyRuleConfigurationSchema = schemas/* object */.Ikc({
+    ruleId: schemas/* enum */.k5n(POLICY_RULE_IDS),
+    severity: schemas/* enum */.k5n(POLICY_SEVERITIES),
+    onUnknown: schemas/* enum */.k5n(POLICY_SEVERITIES),
+    minimumSeverity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES).optional(),
 })
     .strict();
 
@@ -2041,72 +2041,72 @@ const normalizedPolicyRuleConfigurationSchema = schemas/* object */.Ik({
 
 
 
-const stableIdSchema = schemas/* string */.Yj()
+const stableIdSchema = schemas/* string */.YjP()
     .regex(/^[a-z][a-z0-9_]*:[a-f0-9]{32}$/, 'Expected a stable kind-prefixed ID.');
-const contentHashSchema = schemas/* string */.Yj()
+const contentHashSchema = schemas/* string */.YjP()
     .regex(/^sha256:[a-f0-9]{64}$/, 'Expected a SHA-256 content hash.');
-const repositoryRelativePathSchema = schemas/* string */.Yj()
+const repositoryRelativePathSchema = schemas/* string */.YjP()
     .refine(isNormalizedRepositoryRelativePath, 'Expected a normalized repository-relative path.');
-const nonEmptyStringSchema = schemas/* string */.Yj().min(1);
-const positiveIntegerSchema = schemas/* number */.ai().int().positive();
-const nonNegativeIntegerSchema = schemas/* number */.ai().int().nonnegative();
-const toolMetadataSchema = schemas/* object */.Ik({
+const nonEmptyStringSchema = schemas/* string */.YjP().min(1);
+const positiveIntegerSchema = schemas/* number */.aig().int().positive();
+const nonNegativeIntegerSchema = schemas/* number */.aig().int().nonnegative();
+const toolMetadataSchema = schemas/* object */.Ikc({
     name: nonEmptyStringSchema,
     version: nonEmptyStringSchema,
     typescriptVersion: nonEmptyStringSchema,
 })
     .strict();
-const analysisConfigurationV1Schema = schemas/* object */.Ik({
-    maxCallDepth: schemas/* number */.ai().int().min(1).max(3),
+const analysisConfigurationV1Schema = schemas/* object */.Ikc({
+    maxCallDepth: schemas/* number */.aig().int().min(1).max(3),
     maxSourceFileBytes: positiveIntegerSchema,
     evidenceSnippetLimit: positiveIntegerSchema,
 })
     .strict();
-const rawSqlAnalysisConfigurationSchema = schemas/* object */.Ik({
-    dialect: schemas/* enum */.k5(RAW_SQL_DIALECTS),
-    parserName: schemas/* literal */.eu('libpg-query'),
-    parserVersion: schemas/* literal */.eu('18.1.2'),
-    maxSqlBytes: schemas/* number */.ai().int().min(256).max(262_144),
-    maxStatements: schemas/* number */.ai().int().min(1).max(32),
-    maxParseTimeMs: schemas/* number */.ai().int().min(10).max(5_000),
-    maxAstNodes: schemas/* number */.ai().int().min(100).max(100_000),
+const rawSqlAnalysisConfigurationSchema = schemas/* object */.Ikc({
+    dialect: schemas/* enum */.k5n(RAW_SQL_DIALECTS),
+    parserName: schemas/* literal */.euz('libpg-query'),
+    parserVersion: schemas/* literal */.euz('18.1.2'),
+    maxSqlBytes: schemas/* number */.aig().int().min(256).max(262_144),
+    maxStatements: schemas/* number */.aig().int().min(1).max(32),
+    maxParseTimeMs: schemas/* number */.aig().int().min(10).max(5_000),
+    maxAstNodes: schemas/* number */.aig().int().min(100).max(100_000),
 })
     .strict();
 const analysisConfigurationV2Schema = analysisConfigurationV1Schema.extend({
     rawSql: rawSqlAnalysisConfigurationSchema.optional(),
 });
-const interactionTraversalConfigurationSchema = schemas/* object */.Ik({
-    maxInteractionHops: schemas/* number */.ai().int().min(0).max(8),
-    maxFanOutPerInteraction: schemas/* number */.ai().int().min(1).max(1_000),
-    maxInteractionTraceStates: schemas/* number */.ai().int().min(10).max(10_000),
+const interactionTraversalConfigurationSchema = schemas/* object */.Ikc({
+    maxInteractionHops: schemas/* number */.aig().int().min(0).max(8),
+    maxFanOutPerInteraction: schemas/* number */.aig().int().min(1).max(1_000),
+    maxInteractionTraceStates: schemas/* number */.aig().int().min(10).max(10_000),
 })
     .strict();
 const analysisConfigurationV3Schema = analysisConfigurationV2Schema.extend({
     interactions: interactionTraversalConfigurationSchema,
 });
-const authorizationPackageSymbolSchema = schemas/* object */.Ik({
-    kind: schemas/* literal */.eu('package_export'),
+const authorizationPackageSymbolSchema = schemas/* object */.Ikc({
+    kind: schemas/* literal */.euz('package_export'),
     moduleSpecifier: nonEmptyStringSchema,
     exportedName: nonEmptyStringSchema,
 })
     .strict();
-const authorizationRepositorySymbolSchema = schemas/* object */.Ik({
-    kind: schemas/* literal */.eu('repository_export'),
+const authorizationRepositorySymbolSchema = schemas/* object */.Ikc({
+    kind: schemas/* literal */.euz('repository_export'),
     sourceFile: repositoryRelativePathSchema,
     exportedName: nonEmptyStringSchema,
 })
     .strict();
-const authorizationAnalysisConfigurationSchema = schemas/* object */.Ik({
-    metadataKeys: schemas/* array */.YO(nonEmptyStringSchema),
-    decoratorSymbols: schemas/* array */.YO(schemas/* object */.Ik({
-        symbol: schemas/* discriminatedUnion */.gM('kind', [
+const authorizationAnalysisConfigurationSchema = schemas/* object */.Ikc({
+    metadataKeys: schemas/* array */.YOg(nonEmptyStringSchema),
+    decoratorSymbols: schemas/* array */.YOg(schemas/* object */.Ikc({
+        symbol: schemas/* discriminatedUnion */.gMt('kind', [
             authorizationPackageSymbolSchema,
             authorizationRepositorySymbolSchema,
         ]),
         metadataKey: nonEmptyStringSchema,
     })
         .strict()),
-    enforcementRelationships: schemas/* array */.YO(schemas/* object */.Ik({
+    enforcementRelationships: schemas/* array */.YOg(schemas/* object */.Ikc({
         metadataKey: nonEmptyStringSchema,
         guard: authorizationRepositorySymbolSchema,
     })
@@ -2116,17 +2116,17 @@ const authorizationAnalysisConfigurationSchema = schemas/* object */.Ik({
 const analysisConfigurationSchema = analysisConfigurationV3Schema.extend({
     authorization: authorizationAnalysisConfigurationSchema,
 });
-const analysisRunRecordV1Schema = schemas/* object */.Ik({
+const analysisRunRecordV1Schema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    repositoryRevision: schemas/* string */.Yj().min(1).nullable(),
+    repositoryRevision: schemas/* string */.YjP().min(1).nullable(),
     tsconfigPath: repositoryRelativePathSchema,
     tool: toolMetadataSchema,
     configuration: analysisConfigurationV1Schema,
 })
     .strict();
-const analysisRunRecordV2Schema = schemas/* object */.Ik({
+const analysisRunRecordV2Schema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    repositoryRevision: schemas/* string */.Yj().min(1).nullable(),
+    repositoryRevision: schemas/* string */.YjP().min(1).nullable(),
     tsconfigPath: repositoryRelativePathSchema,
     tool: toolMetadataSchema,
     configuration: analysisConfigurationV2Schema,
@@ -2138,24 +2138,24 @@ const analysisRunRecordV3Schema = analysisRunRecordV2Schema.extend({
 const analysisRunRecordSchema = analysisRunRecordV3Schema.extend({
     configuration: analysisConfigurationSchema,
 });
-const sourceFileRecordSchema = schemas/* object */.Ik({
+const sourceFileRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     path: repositoryRelativePathSchema,
     contentHash: contentHashSchema,
     byteLength: nonNegativeIntegerSchema,
 })
     .strict();
-const classRecordSchema = schemas/* object */.Ik({
+const classRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     sourceFileId: stableIdSchema,
     qualifiedName: nonEmptyStringSchema,
     displayName: nonEmptyStringSchema,
-    roles: schemas/* array */.YO(schemas/* enum */.k5(CLASS_ROLES)),
+    roles: schemas/* array */.YOg(schemas/* enum */.k5n(CLASS_ROLES)),
     declarationEvidenceId: stableIdSchema,
 })
     .strict();
-const classRecordV1Schema = classRecordSchema.extend({ roles: schemas/* array */.YO(schemas/* enum */.k5(CLASS_ROLES_V1)) });
-const methodRecordSchema = schemas/* object */.Ik({
+const classRecordV1Schema = classRecordSchema.extend({ roles: schemas/* array */.YOg(schemas/* enum */.k5n(CLASS_ROLES_V1)) });
+const methodRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     classId: stableIdSchema,
     qualifiedName: nonEmptyStringSchema,
@@ -2164,220 +2164,220 @@ const methodRecordSchema = schemas/* object */.Ik({
     declarationEvidenceId: stableIdSchema,
 })
     .strict();
-const endpointRecordSchema = schemas/* object */.Ik({
+const endpointRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    httpMethod: schemas/* enum */.k5(HTTP_METHODS),
-    path: schemas/* string */.Yj().startsWith('/'),
+    httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
+    path: schemas/* string */.YjP().startsWith('/'),
 })
     .strict();
-const guardRecordSchema = schemas/* object */.Ik({
+const guardRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     classId: stableIdSchema,
     displayName: nonEmptyStringSchema,
 })
     .strict();
-const repositoryBindingRecordSchema = schemas/* object */.Ik({
+const repositoryBindingRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     ownerClassId: stableIdSchema,
     memberName: nonEmptyStringSchema,
     declarationEvidenceId: stableIdSchema,
 })
     .strict();
-const typeOrmEntityRecordSchema = schemas/* object */.Ik({
+const typeOrmEntityRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     classId: stableIdSchema,
     displayName: nonEmptyStringSchema,
 })
     .strict();
-const tableRecordSchema = schemas/* object */.Ik({
+const tableRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     name: nonEmptyStringSchema,
-    nameSource: schemas/* enum */.k5(TABLE_NAME_SOURCES),
+    nameSource: schemas/* enum */.k5n(TABLE_NAME_SOURCES),
 })
     .strict();
 const tableRecordV1Schema = tableRecordSchema.extend({
-    nameSource: schemas/* enum */.k5(TABLE_NAME_SOURCES_V1),
+    nameSource: schemas/* enum */.k5n(TABLE_NAME_SOURCES_V1),
 });
-const assertionRecordSchema = schemas/* object */.Ik({
+const assertionRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     subjectId: stableIdSchema,
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES),
     objectId: stableIdSchema.nullable(),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
 const assertionRecordV1Schema = assertionRecordSchema.extend({
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES_V1),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES_V1),
 });
 const assertionRecordV2Schema = assertionRecordSchema.extend({
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES_V2),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES_V2),
 });
 const assertionRecordV3Schema = assertionRecordSchema.extend({
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES_V3),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES_V3),
 });
-const evidenceRecordSchema = schemas/* object */.Ik({
+const evidenceRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     fileId: stableIdSchema,
     startLine: positiveIntegerSchema,
     startColumn: positiveIntegerSchema,
     endLine: positiveIntegerSchema,
     endColumn: positiveIntegerSchema,
-    role: schemas/* enum */.k5(EVIDENCE_ROLES),
-    snippet: schemas/* string */.Yj().optional(),
+    role: schemas/* enum */.k5n(EVIDENCE_ROLES),
+    snippet: schemas/* string */.YjP().optional(),
     contentHash: contentHashSchema,
 })
     .strict();
-const diagnosticRecordSchema = schemas/* object */.Ik({
+const diagnosticRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES),
-    severity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES),
+    severity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES),
     message: nonEmptyStringSchema,
     subjectId: stableIdSchema.optional(),
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
 const diagnosticRecordV1Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V1),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V1),
 });
 const diagnosticRecordV2Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V2),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V2),
 });
 const diagnosticRecordV3Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V3),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V3),
 });
 const diagnosticRecordV4Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V4),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V4),
 });
 const diagnosticRecordV5Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V5),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V5),
 });
 const diagnosticRecordV6Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V6),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V6),
 });
 const diagnosticRecordV7Schema = diagnosticRecordSchema.extend({
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES_V7),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES_V7),
 });
-const moduleRecordSchema = schemas/* object */.Ik({
+const moduleRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     classId: stableIdSchema,
-    isGlobal: schemas/* boolean */.zM(),
-    metadataCompleteness: schemas/* enum */.k5(MODULE_METADATA_COMPLETENESS_STATES),
+    isGlobal: schemas/* boolean */.zMY(),
+    metadataCompleteness: schemas/* enum */.k5n(MODULE_METADATA_COMPLETENESS_STATES),
     declarationEvidenceId: stableIdSchema,
 })
     .strict();
-const globalGuardRegistrationRecordSchema = schemas/* object */.Ik({
+const globalGuardRegistrationRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     guardId: stableIdSchema,
     moduleId: stableIdSchema,
-    kind: schemas/* enum */.k5(GLOBAL_GUARD_REGISTRATION_KINDS),
+    kind: schemas/* enum */.k5n(GLOBAL_GUARD_REGISTRATION_KINDS),
     order: nonNegativeIntegerSchema,
     assertionId: stableIdSchema,
     registrationEvidenceId: stableIdSchema,
 })
     .strict();
-const contractTypeRecordSchema = schemas/* object */.Ik({
+const contractTypeRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     sourceFileId: stableIdSchema,
     qualifiedName: nonEmptyStringSchema,
     displayName: nonEmptyStringSchema,
-    declarationKind: schemas/* enum */.k5(CONTRACT_DECLARATION_KINDS),
-    shapeSource: schemas/* enum */.k5(CONTRACT_SHAPE_SOURCES),
+    declarationKind: schemas/* enum */.k5n(CONTRACT_DECLARATION_KINDS),
+    shapeSource: schemas/* enum */.k5n(CONTRACT_SHAPE_SOURCES),
     declarationEvidenceId: stableIdSchema,
 })
     .strict();
-const declaredConstraintSchema = schemas/* object */.Ik({
+const declaredConstraintSchema = schemas/* object */.Ikc({
     name: nonEmptyStringSchema,
-    argumentTexts: schemas/* array */.YO(schemas/* string */.Yj()),
+    argumentTexts: schemas/* array */.YOg(schemas/* string */.YjP()),
     decoratorEvidenceId: stableIdSchema,
 })
     .strict();
-const contractFieldRecordSchema = schemas/* object */.Ik({
+const contractFieldRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     contractTypeId: stableIdSchema,
     declaringContractTypeId: stableIdSchema.nullable(),
     name: nonEmptyStringSchema,
     typeText: nonEmptyStringSchema,
-    optional: schemas/* boolean */.zM(),
-    readonly: schemas/* boolean */.zM(),
-    inherited: schemas/* boolean */.zM(),
-    shapeSource: schemas/* enum */.k5(CONTRACT_SHAPE_SOURCES),
+    optional: schemas/* boolean */.zMY(),
+    readonly: schemas/* boolean */.zMY(),
+    inherited: schemas/* boolean */.zMY(),
+    shapeSource: schemas/* enum */.k5n(CONTRACT_SHAPE_SOURCES),
     declarationEvidenceId: stableIdSchema.nullable(),
-    declaredConstraints: schemas/* array */.YO(declaredConstraintSchema),
+    declaredConstraints: schemas/* array */.YOg(declaredConstraintSchema),
 })
     .strict();
-const declaredTypeShapeSchema = schemas/* object */.Ik({
+const declaredTypeShapeSchema = schemas/* object */.Ikc({
     typeText: nonEmptyStringSchema,
-    kind: schemas/* enum */.k5(DECLARED_TYPE_KINDS),
-    source: schemas/* enum */.k5(DECLARED_TYPE_SOURCES),
-    alternatives: schemas/* array */.YO(nonEmptyStringSchema),
-    contractTypeIds: schemas/* array */.YO(stableIdSchema),
+    kind: schemas/* enum */.k5n(DECLARED_TYPE_KINDS),
+    source: schemas/* enum */.k5n(DECLARED_TYPE_SOURCES),
+    alternatives: schemas/* array */.YOg(nonEmptyStringSchema),
+    contractTypeIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const requestParameterRecordSchema = schemas/* object */.Ik({
+const requestParameterRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     methodId: stableIdSchema,
     parameterIndex: nonNegativeIntegerSchema,
     parameterName: nonEmptyStringSchema,
-    sourceKind: schemas/* enum */.k5(REQUEST_SOURCE_KINDS),
-    selector: schemas/* string */.Yj().nullable(),
-    selectorState: schemas/* enum */.k5(REQUEST_SELECTOR_STATES),
-    optional: schemas/* boolean */.zM(),
+    sourceKind: schemas/* enum */.k5n(REQUEST_SOURCE_KINDS),
+    selector: schemas/* string */.YjP().nullable(),
+    selectorState: schemas/* enum */.k5n(REQUEST_SELECTOR_STATES),
+    optional: schemas/* boolean */.zMY(),
     declaredType: declaredTypeShapeSchema,
     declarationEvidenceId: stableIdSchema,
     decoratorEvidenceId: stableIdSchema,
 })
     .strict();
-const responseContractRecordSchema = schemas/* object */.Ik({
+const responseContractRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     methodId: stableIdSchema,
-    handling: schemas/* enum */.k5(RESPONSE_HANDLING_KINDS),
+    handling: schemas/* enum */.k5n(RESPONSE_HANDLING_KINDS),
     outerTypeText: nonEmptyStringSchema,
-    promiseUnwrapped: schemas/* boolean */.zM(),
+    promiseUnwrapped: schemas/* boolean */.zMY(),
     declaredType: declaredTypeShapeSchema,
     declarationEvidenceId: stableIdSchema,
     manualResponseEvidenceId: stableIdSchema.nullable(),
 })
     .strict();
-const entityColumnRecordSchema = schemas/* object */.Ik({
+const entityColumnRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     entityId: stableIdSchema,
     declaringClassId: stableIdSchema,
     propertyName: nonEmptyStringSchema,
     databaseName: nonEmptyStringSchema.nullable(),
-    databaseNameSource: schemas/* enum */.k5(DATABASE_COLUMN_NAME_SOURCES),
-    columnKind: schemas/* enum */.k5(ENTITY_COLUMN_KINDS),
-    insert: schemas/* boolean */.zM().nullable(),
-    update: schemas/* boolean */.zM().nullable(),
-    transformer: schemas/* enum */.k5(TRANSFORMER_PRESENCE_STATES),
-    inherited: schemas/* boolean */.zM(),
+    databaseNameSource: schemas/* enum */.k5n(DATABASE_COLUMN_NAME_SOURCES),
+    columnKind: schemas/* enum */.k5n(ENTITY_COLUMN_KINDS),
+    insert: schemas/* boolean */.zMY().nullable(),
+    update: schemas/* boolean */.zMY().nullable(),
+    transformer: schemas/* enum */.k5n(TRANSFORMER_PRESENCE_STATES),
+    inherited: schemas/* boolean */.zMY(),
     declarationEvidenceId: stableIdSchema,
     decoratorEvidenceId: stableIdSchema,
 })
     .strict();
-const requestFieldOriginRecordSchema = schemas/* object */.Ik({
+const requestFieldOriginRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     requestParameterId: stableIdSchema,
-    propertyPath: schemas/* array */.YO(nonEmptyStringSchema).min(1).max(1),
-    contractFieldIds: schemas/* array */.YO(stableIdSchema),
-    resolution: schemas/* enum */.k5(REQUEST_FIELD_ORIGIN_RESOLUTIONS),
+    propertyPath: schemas/* array */.YOg(nonEmptyStringSchema).min(1).max(1),
+    contractFieldIds: schemas/* array */.YOg(stableIdSchema),
+    resolution: schemas/* enum */.k5n(REQUEST_FIELD_ORIGIN_RESOLUTIONS),
     originEvidenceId: stableIdSchema,
 })
     .strict();
-const columnInfluenceRecordSchema = schemas/* object */.Ik({
+const columnInfluenceRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
     methodId: stableIdSchema,
     originId: stableIdSchema,
     columnId: stableIdSchema,
-    state: schemas/* enum */.k5(COLUMN_INFLUENCE_STATES),
-    sinkKind: schemas/* enum */.k5(COLUMN_INFLUENCE_SINK_KINDS),
+    state: schemas/* enum */.k5n(COLUMN_INFLUENCE_STATES),
+    sinkKind: schemas/* enum */.k5n(COLUMN_INFLUENCE_SINK_KINDS),
     sinkPropertyName: nonEmptyStringSchema,
     assertionId: stableIdSchema,
     sinkEvidenceId: stableIdSchema,
     operationEvidenceId: stableIdSchema,
-    propagationEvidenceIds: schemas/* array */.YO(stableIdSchema),
-    callPath: schemas/* array */.YO(schemas/* object */.Ik({
+    propagationEvidenceIds: schemas/* array */.YOg(stableIdSchema),
+    callPath: schemas/* array */.YOg(schemas/* object */.Ikc({
         callerMethodId: stableIdSchema,
         calleeMethodId: stableIdSchema,
         callEvidenceId: stableIdSchema,
@@ -2385,8 +2385,8 @@ const columnInfluenceRecordSchema = schemas/* object */.Ik({
         .strict()),
 })
     .strict();
-const textInteractionTargetSchema = schemas/* object */.Ik({
-    resolution: schemas/* enum */.k5(TEXT_TARGET_RESOLUTIONS),
+const textInteractionTargetSchema = schemas/* object */.Ikc({
+    resolution: schemas/* enum */.k5n(TEXT_TARGET_RESOLUTIONS),
     value: nonEmptyStringSchema.nullable(),
 })
     .strict()
@@ -2399,19 +2399,19 @@ const textInteractionTargetSchema = schemas/* object */.Ik({
         });
     }
 });
-const outboundHttpTargetSchema = schemas/* object */.Ik({
-    targetKind: schemas/* literal */.eu('http'),
-    method: schemas/* enum */.k5(OUTBOUND_HTTP_METHODS),
+const outboundHttpTargetSchema = schemas/* object */.Ikc({
+    targetKind: schemas/* literal */.euz('http'),
+    method: schemas/* enum */.k5n(OUTBOUND_HTTP_METHODS),
     url: textInteractionTargetSchema,
-    queryKeys: schemas/* array */.YO(nonEmptyStringSchema),
+    queryKeys: schemas/* array */.YOg(nonEmptyStringSchema),
 })
     .strict();
-const inProcessEventTargetSchema = schemas/* object */.Ik({
-    targetKind: schemas/* literal */.eu('event'),
-    identityKind: schemas/* enum */.k5(EVENT_IDENTITY_KINDS),
+const inProcessEventTargetSchema = schemas/* object */.Ikc({
+    targetKind: schemas/* literal */.euz('event'),
+    identityKind: schemas/* enum */.k5n(EVENT_IDENTITY_KINDS),
     value: nonEmptyStringSchema.nullable(),
-    pattern: schemas/* object */.Ik({
-        kind: schemas/* literal */.eu('wildcard'),
+    pattern: schemas/* object */.Ikc({
+        kind: schemas/* literal */.euz('wildcard'),
         delimiter: nonEmptyStringSchema,
     })
         .strict()
@@ -2443,20 +2443,20 @@ const inProcessEventTargetSchema = schemas/* object */.Ik({
         });
     }
 });
-const jobQueueTargetSchema = schemas/* object */.Ik({
-    targetKind: schemas/* literal */.eu('queue'),
-    technology: schemas/* enum */.k5(JOB_QUEUE_TECHNOLOGIES),
+const jobQueueTargetSchema = schemas/* object */.Ikc({
+    targetKind: schemas/* literal */.euz('queue'),
+    technology: schemas/* enum */.k5n(JOB_QUEUE_TECHNOLOGIES),
     queue: textInteractionTargetSchema,
     job: textInteractionTargetSchema,
 })
     .strict();
-const microserviceMessageTargetSchema = schemas/* object */.Ik({
-    targetKind: schemas/* literal */.eu('message'),
-    mode: schemas/* enum */.k5(MICROSERVICE_MESSAGE_MODES),
-    patternKind: schemas/* enum */.k5(MICROSERVICE_PATTERN_KINDS),
+const microserviceMessageTargetSchema = schemas/* object */.Ikc({
+    targetKind: schemas/* literal */.euz('message'),
+    mode: schemas/* enum */.k5n(MICROSERVICE_MESSAGE_MODES),
+    patternKind: schemas/* enum */.k5n(MICROSERVICE_PATTERN_KINDS),
     canonicalPattern: nonEmptyStringSchema.nullable(),
     clientToken: textInteractionTargetSchema,
-    transport: schemas/* enum */.k5(NEST_MICROSERVICE_TRANSPORTS).nullable(),
+    transport: schemas/* enum */.k5n(NEST_MICROSERVICE_TRANSPORTS).nullable(),
 })
     .strict()
     .superRefine((target, context) => {
@@ -2468,13 +2468,13 @@ const microserviceMessageTargetSchema = schemas/* object */.Ik({
         });
     }
 });
-const applicationRecordSchema = schemas/* object */.Ik({
+const applicationRecordSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    kind: schemas/* enum */.k5(APPLICATION_KINDS),
+    kind: schemas/* enum */.k5n(APPLICATION_KINDS),
     rootModuleId: stableIdSchema.nullable(),
-    rootResolution: schemas/* enum */.k5(APPLICATION_ROOT_RESOLUTIONS),
-    transportState: schemas/* enum */.k5(APPLICATION_TRANSPORT_STATES),
-    transport: schemas/* enum */.k5(NEST_MICROSERVICE_TRANSPORTS).nullable(),
+    rootResolution: schemas/* enum */.k5n(APPLICATION_ROOT_RESOLUTIONS),
+    transportState: schemas/* enum */.k5n(APPLICATION_TRANSPORT_STATES),
+    transport: schemas/* enum */.k5n(NEST_MICROSERVICE_TRANSPORTS).nullable(),
     bootstrapEvidenceId: stableIdSchema,
 })
     .strict();
@@ -2482,35 +2482,35 @@ const interactionRecordBaseShape = {
     id: stableIdSchema,
     sourceMethodId: stableIdSchema,
     applicationId: stableIdSchema.nullable(),
-    direction: schemas/* literal */.eu('outbound'),
-    activation: schemas/* enum */.k5(INTERACTION_ACTIVATION_STATES),
-    boundary: schemas/* enum */.k5(INTERACTION_BOUNDARY_STATES),
-    dispatchTiming: schemas/* enum */.k5(INTERACTION_DISPATCH_TIMINGS),
+    direction: schemas/* literal */.euz('outbound'),
+    activation: schemas/* enum */.k5n(INTERACTION_ACTIVATION_STATES),
+    boundary: schemas/* enum */.k5n(INTERACTION_BOUNDARY_STATES),
+    dispatchTiming: schemas/* enum */.k5n(INTERACTION_DISPATCH_TIMINGS),
     ruleId: nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema).min(1),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema).min(1),
 };
-const interactionRecordSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({
+const interactionRecordSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({
         ...interactionRecordBaseShape,
-        kind: schemas/* literal */.eu('outbound_http'),
+        kind: schemas/* literal */.euz('outbound_http'),
         target: outboundHttpTargetSchema,
     })
         .strict(),
-    schemas/* object */.Ik({
+    schemas/* object */.Ikc({
         ...interactionRecordBaseShape,
-        kind: schemas/* literal */.eu('in_process_event'),
+        kind: schemas/* literal */.euz('in_process_event'),
         target: inProcessEventTargetSchema,
     })
         .strict(),
-    schemas/* object */.Ik({
+    schemas/* object */.Ikc({
         ...interactionRecordBaseShape,
-        kind: schemas/* literal */.eu('job_queue'),
+        kind: schemas/* literal */.euz('job_queue'),
         target: jobQueueTargetSchema,
     })
         .strict(),
-    schemas/* object */.Ik({
+    schemas/* object */.Ikc({
         ...interactionRecordBaseShape,
-        kind: schemas/* literal */.eu('microservice_message'),
+        kind: schemas/* literal */.euz('microservice_message'),
         target: microserviceMessageTargetSchema,
     })
         .strict(),
@@ -2519,27 +2519,27 @@ const interactionHandlerBaseShape = {
     id: stableIdSchema,
     methodId: stableIdSchema,
     applicationId: stableIdSchema.nullable(),
-    registrationState: schemas/* enum */.k5(HANDLER_REGISTRATION_STATES),
+    registrationState: schemas/* enum */.k5n(HANDLER_REGISTRATION_STATES),
     ruleId: nonEmptyStringSchema,
     handlerEvidenceId: stableIdSchema,
 };
-const interactionHandlerRecordSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({
+const interactionHandlerRecordSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({
         ...interactionHandlerBaseShape,
-        kind: schemas/* literal */.eu('in_process_event'),
+        kind: schemas/* literal */.euz('in_process_event'),
         target: inProcessEventTargetSchema,
-        configurationEvidenceIds: schemas/* array */.YO(stableIdSchema).min(1).optional(),
+        configurationEvidenceIds: schemas/* array */.YOg(stableIdSchema).min(1).optional(),
     })
         .strict(),
-    schemas/* object */.Ik({
+    schemas/* object */.Ikc({
         ...interactionHandlerBaseShape,
-        kind: schemas/* literal */.eu('job_queue'),
+        kind: schemas/* literal */.euz('job_queue'),
         target: jobQueueTargetSchema,
     })
         .strict(),
-    schemas/* object */.Ik({
+    schemas/* object */.Ikc({
         ...interactionHandlerBaseShape,
-        kind: schemas/* literal */.eu('microservice_message'),
+        kind: schemas/* literal */.euz('microservice_message'),
         target: microserviceMessageTargetSchema,
     })
         .strict(),
@@ -2550,7 +2550,7 @@ function kindPrefixedStableIdSchema(kind) {
     });
 }
 function uniqueNonEmptyStringsSchema() {
-    return schemas/* array */.YO(nonEmptyStringSchema)
+    return schemas/* array */.YOg(nonEmptyStringSchema)
         .min(1)
         .superRefine((values, context) => {
         if (new Set(values).size !== values.length) {
@@ -2559,7 +2559,7 @@ function uniqueNonEmptyStringsSchema() {
     });
 }
 function uniqueStableIdsSchema(kind) {
-    return schemas/* array */.YO(kindPrefixedStableIdSchema(kind))
+    return schemas/* array */.YOg(kindPrefixedStableIdSchema(kind))
         .min(1)
         .superRefine((values, context) => {
         if (new Set(values).size !== values.length) {
@@ -2567,27 +2567,27 @@ function uniqueStableIdsSchema(kind) {
         }
     });
 }
-const jobQueueBranchSelectorSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('exact_jobs'), jobs: uniqueNonEmptyStringsSchema() }).strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('all_jobs') }).strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('unmatched_jobs'), excludedJobs: uniqueNonEmptyStringsSchema() })
+const jobQueueBranchSelectorSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('exact_jobs'), jobs: uniqueNonEmptyStringsSchema() }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('all_jobs') }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('unmatched_jobs'), excludedJobs: uniqueNonEmptyStringsSchema() })
         .strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('unknown') }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('unknown') }).strict(),
 ]);
-const jobQueueHandlerDispatchRecordSchema = schemas/* object */.Ik({
+const jobQueueHandlerDispatchRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('interaction_handler_dispatch'),
     handlerId: kindPrefixedStableIdSchema('interaction_handler'),
-    state: schemas/* enum */.k5(JOB_QUEUE_HANDLER_DISPATCH_STATES),
+    state: schemas/* enum */.k5n(JOB_QUEUE_HANDLER_DISPATCH_STATES),
     branchIds: uniqueStableIdsSchema('interaction_handler_branch'),
     ruleId: nonEmptyStringSchema,
     evidenceIds: uniqueStableIdsSchema('evidence'),
 })
     .strict();
-const jobQueueHandlerBranchRecordSchema = schemas/* object */.Ik({
+const jobQueueHandlerBranchRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('interaction_handler_branch'),
     dispatchId: kindPrefixedStableIdSchema('interaction_handler_dispatch'),
     selector: jobQueueBranchSelectorSchema,
-    controlFlow: schemas/* enum */.k5(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
+    controlFlow: schemas/* enum */.k5n(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
     ruleId: nonEmptyStringSchema,
     evidenceIds: uniqueStableIdsSchema('evidence'),
 })
@@ -2610,13 +2610,13 @@ const jobQueueHandlerBranchRecordSchema = schemas/* object */.Ik({
     }
 });
 function buildJobQueueHandlerBranchEffectRecordSchema(kinds) {
-    return schemas/* object */.Ik({
+    return schemas/* object */.Ikc({
         id: kindPrefixedStableIdSchema('interaction_handler_branch_effect'),
         branchId: kindPrefixedStableIdSchema('interaction_handler_branch'),
-        kind: schemas/* enum */.k5(kinds),
+        kind: schemas/* enum */.k5n(kinds),
         targetId: stableIdSchema,
         sourceAssertionId: kindPrefixedStableIdSchema('assertion'),
-        status: schemas/* enum */.k5(['resolved', 'ambiguous']),
+        status: schemas/* enum */.k5n(['resolved', 'ambiguous']),
         ruleId: nonEmptyStringSchema,
         evidenceIds: uniqueStableIdsSchema('evidence'),
     })
@@ -2640,10 +2640,10 @@ function buildJobQueueHandlerBranchEffectRecordSchema(kinds) {
 }
 const jobQueueHandlerBranchEffectRecordV4Schema = buildJobQueueHandlerBranchEffectRecordSchema(JOB_QUEUE_BRANCH_EFFECT_KINDS_V4);
 const jobQueueHandlerBranchEffectRecordSchema = buildJobQueueHandlerBranchEffectRecordSchema(JOB_QUEUE_BRANCH_EFFECT_KINDS);
-const jobQueueBranchContractSchema = schemas/* object */.Ik({
-    dispatches: schemas/* array */.YO(jobQueueHandlerDispatchRecordSchema),
-    branches: schemas/* array */.YO(jobQueueHandlerBranchRecordSchema),
-    effects: schemas/* array */.YO(jobQueueHandlerBranchEffectRecordSchema),
+const jobQueueBranchContractSchema = schemas/* object */.Ikc({
+    dispatches: schemas/* array */.YOg(jobQueueHandlerDispatchRecordSchema),
+    branches: schemas/* array */.YOg(jobQueueHandlerBranchRecordSchema),
+    effects: schemas/* array */.YOg(jobQueueHandlerBranchEffectRecordSchema),
 })
     .strict()
     .superRefine((contract, context) => {
@@ -2714,38 +2714,38 @@ const jobQueueBranchContractSchema = schemas/* object */.Ik({
         }
     }
 });
-const authorizationValueShapeSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({
-        kind: schemas/* literal */.eu('scalar'),
-        scalarType: schemas/* enum */.k5(AUTHORIZATION_SCALAR_TYPES),
-        redacted: schemas/* literal */.eu(true),
+const authorizationValueShapeSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({
+        kind: schemas/* literal */.euz('scalar'),
+        scalarType: schemas/* enum */.k5n(AUTHORIZATION_SCALAR_TYPES),
+        redacted: schemas/* literal */.euz(true),
     })
         .strict(),
-    schemas/* object */.Ik({
-        kind: schemas/* literal */.eu('array'),
+    schemas/* object */.Ikc({
+        kind: schemas/* literal */.euz('array'),
         itemCount: nonNegativeIntegerSchema,
-        itemTypes: schemas/* array */.YO(schemas/* enum */.k5(AUTHORIZATION_SCALAR_TYPES)),
-        dynamicItems: schemas/* boolean */.zM(),
-        redacted: schemas/* literal */.eu(true),
+        itemTypes: schemas/* array */.YOg(schemas/* enum */.k5n(AUTHORIZATION_SCALAR_TYPES)),
+        dynamicItems: schemas/* boolean */.zMY(),
+        redacted: schemas/* literal */.euz(true),
     })
         .strict(),
-    schemas/* object */.Ik({
-        kind: schemas/* literal */.eu('object'),
-        keys: schemas/* array */.YO(nonEmptyStringSchema),
-        dynamicKeys: schemas/* boolean */.zM(),
-        redacted: schemas/* literal */.eu(true),
+    schemas/* object */.Ikc({
+        kind: schemas/* literal */.euz('object'),
+        keys: schemas/* array */.YOg(nonEmptyStringSchema),
+        dynamicKeys: schemas/* boolean */.zMY(),
+        redacted: schemas/* literal */.euz(true),
     })
         .strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('unknown'), redacted: schemas/* literal */.eu(true) }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('unknown'), redacted: schemas/* literal */.euz(true) }).strict(),
 ]);
-const authorizationMetadataRecordSchema = schemas/* object */.Ik({
+const authorizationMetadataRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('authorization_metadata'),
     endpointId: kindPrefixedStableIdSchema('endpoint'),
-    scope: schemas/* enum */.k5(['controller', 'method']),
+    scope: schemas/* enum */.k5n(['controller', 'method']),
     metadataKey: nonEmptyStringSchema,
-    source: schemas/* enum */.k5(AUTHORIZATION_METADATA_SOURCES),
-    decorator: schemas/* object */.Ik({
-        kind: schemas/* enum */.k5(['direct_set_metadata', 'repository_symbol', 'configured_symbol']),
+    source: schemas/* enum */.k5n(AUTHORIZATION_METADATA_SOURCES),
+    decorator: schemas/* object */.Ikc({
+        kind: schemas/* enum */.k5n(['direct_set_metadata', 'repository_symbol', 'configured_symbol']),
         moduleSpecifier: nonEmptyStringSchema.nullable(),
         exportedName: nonEmptyStringSchema,
         sourceFileId: kindPrefixedStableIdSchema('source').nullable(),
@@ -2756,11 +2756,11 @@ const authorizationMetadataRecordSchema = schemas/* object */.Ik({
     evidenceIds: uniqueStableIdsSchema('evidence'),
 })
     .strict();
-const authorizationEnforcementRecordSchema = schemas/* object */.Ik({
+const authorizationEnforcementRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('authorization_enforcement'),
     metadataId: kindPrefixedStableIdSchema('authorization_metadata'),
     endpointId: kindPrefixedStableIdSchema('endpoint'),
-    state: schemas/* enum */.k5(AUTHORIZATION_ENFORCEMENT_STATES),
+    state: schemas/* enum */.k5n(AUTHORIZATION_ENFORCEMENT_STATES),
     guardId: kindPrefixedStableIdSchema('guard').nullable(),
     guardAssertionId: kindPrefixedStableIdSchema('assertion').nullable(),
     ruleId: nonEmptyStringSchema,
@@ -2777,16 +2777,16 @@ const authorizationEnforcementRecordSchema = schemas/* object */.Ik({
         });
     }
 });
-const resourceTargetSegmentSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('literal'), value: schemas/* string */.Yj().max(512) }).strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('symbolic'), token: schemas/* string */.Yj().min(1).max(128) }).strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('placeholder'), index: nonNegativeIntegerSchema }).strict(),
+const resourceTargetSegmentSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('literal'), value: schemas/* string */.YjP().max(512) }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('symbolic'), token: schemas/* string */.YjP().min(1).max(128) }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('placeholder'), index: nonNegativeIntegerSchema }).strict(),
 ]);
-const resourceTargetSchema = schemas/* discriminatedUnion */.gM('kind', [
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('exact'), value: schemas/* string */.Yj().max(512) }).strict(),
-    schemas/* object */.Ik({
-        kind: schemas/* literal */.eu('template'),
-        segments: schemas/* array */.YO(resourceTargetSegmentSchema).min(2).max(32),
+const resourceTargetSchema = schemas/* discriminatedUnion */.gMt('kind', [
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('exact'), value: schemas/* string */.YjP().max(512) }).strict(),
+    schemas/* object */.Ikc({
+        kind: schemas/* literal */.euz('template'),
+        segments: schemas/* array */.YOg(resourceTargetSegmentSchema).min(2).max(32),
     })
         .strict()
         .superRefine((target, context) => {
@@ -2808,14 +2808,14 @@ const resourceTargetSchema = schemas/* discriminatedUnion */.gM('kind', [
             });
         }
     }),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('symbolic'), token: schemas/* string */.Yj().min(1).max(128) }).strict(),
-    schemas/* object */.Ik({ kind: schemas/* literal */.eu('dynamic') }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('symbolic'), token: schemas/* string */.YjP().min(1).max(128) }).strict(),
+    schemas/* object */.Ikc({ kind: schemas/* literal */.euz('dynamic') }).strict(),
 ]);
-const resourceAccessRecordSchema = schemas/* object */.Ik({
+const resourceAccessRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('resource_access'),
-    resourceKind: schemas/* enum */.k5(RESOURCE_KINDS),
-    operation: schemas/* enum */.k5(RESOURCE_OPERATIONS),
-    technology: schemas/* enum */.k5(RESOURCE_TECHNOLOGIES),
+    resourceKind: schemas/* enum */.k5n(RESOURCE_KINDS),
+    operation: schemas/* enum */.k5n(RESOURCE_OPERATIONS),
+    technology: schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES),
     api: nonEmptyStringSchema,
     sourceMethodId: kindPrefixedStableIdSchema('method'),
     target: resourceTargetSchema,
@@ -2825,27 +2825,27 @@ const resourceAccessRecordSchema = schemas/* object */.Ik({
 })
     .strict();
 const resourceAccessRecordV6Schema = resourceAccessRecordSchema.extend({
-    resourceKind: schemas/* enum */.k5(RESOURCE_KINDS_V6),
-    operation: schemas/* enum */.k5(RESOURCE_OPERATIONS_V6),
-    technology: schemas/* enum */.k5(RESOURCE_TECHNOLOGIES_V6),
+    resourceKind: schemas/* enum */.k5n(RESOURCE_KINDS_V6),
+    operation: schemas/* enum */.k5n(RESOURCE_OPERATIONS_V6),
+    technology: schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES_V6),
 });
-const resourceAccessAnalysisMetadataSchema = schemas/* object */.Ik({
-    supportedTechnologies: schemas/* array */.YO(schemas/* enum */.k5(RESOURCE_TECHNOLOGIES)),
-    enabledTechnologies: schemas/* array */.YO(schemas/* enum */.k5(RESOURCE_TECHNOLOGIES)),
-    state: schemas/* enum */.k5(['complete', 'incomplete']),
+const resourceAccessAnalysisMetadataSchema = schemas/* object */.Ikc({
+    supportedTechnologies: schemas/* array */.YOg(schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES)),
+    enabledTechnologies: schemas/* array */.YOg(schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES)),
+    state: schemas/* enum */.k5n(['complete', 'incomplete']),
 })
     .strict();
 const resourceAccessAnalysisMetadataV6Schema = resourceAccessAnalysisMetadataSchema.extend({
-    supportedTechnologies: schemas/* array */.YO(schemas/* enum */.k5(RESOURCE_TECHNOLOGIES_V6)),
-    enabledTechnologies: schemas/* array */.YO(schemas/* enum */.k5(RESOURCE_TECHNOLOGIES_V6)),
+    supportedTechnologies: schemas/* array */.YOg(schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES_V6)),
+    enabledTechnologies: schemas/* array */.YOg(schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES_V6)),
 });
-const criticalSectionRecordSchema = schemas/* object */.Ik({
+const criticalSectionRecordSchema = schemas/* object */.Ikc({
     id: kindPrefixedStableIdSchema('critical_section'),
     sourceMethodId: kindPrefixedStableIdSchema('method'),
     lockResourceAccessIds: uniqueStableIdsSchema('resource_access').min(1).max(16),
-    callbackKind: schemas/* enum */.k5(CRITICAL_SECTION_CALLBACK_KINDS),
+    callbackKind: schemas/* enum */.k5n(CRITICAL_SECTION_CALLBACK_KINDS),
     callbackEvidenceId: kindPrefixedStableIdSchema('evidence'),
-    effectAssertionIds: schemas/* array */.YO(kindPrefixedStableIdSchema('assertion'))
+    effectAssertionIds: schemas/* array */.YOg(kindPrefixedStableIdSchema('assertion'))
         .superRefine((values, context) => {
         if (new Set(values).size !== values.length) {
             context.addIssue({ code: 'custom', message: 'Expected unique stable ID references.' });
@@ -2855,119 +2855,119 @@ const criticalSectionRecordSchema = schemas/* object */.Ik({
     evidenceIds: uniqueStableIdsSchema('evidence').min(2),
 })
     .strict();
-const interactionAnalysisMetadataSchema = schemas/* object */.Ik({
-    schemaKinds: schemas/* array */.YO(schemas/* enum */.k5(INTERACTION_KINDS)),
-    supportedKinds: schemas/* array */.YO(schemas/* enum */.k5(INTERACTION_KINDS)),
-    enabledKinds: schemas/* array */.YO(schemas/* enum */.k5(INTERACTION_KINDS)),
-    state: schemas/* enum */.k5(INTERACTION_ANALYSIS_STATES),
+const interactionAnalysisMetadataSchema = schemas/* object */.Ikc({
+    schemaKinds: schemas/* array */.YOg(schemas/* enum */.k5n(INTERACTION_KINDS)),
+    supportedKinds: schemas/* array */.YOg(schemas/* enum */.k5n(INTERACTION_KINDS)),
+    enabledKinds: schemas/* array */.YOg(schemas/* enum */.k5n(INTERACTION_KINDS)),
+    state: schemas/* enum */.k5n(INTERACTION_ANALYSIS_STATES),
 })
     .strict();
 const commonAnalysisShape = {
-    resultState: schemas/* enum */.k5(ANALYSIS_RESULT_STATES),
-    sourceFiles: schemas/* array */.YO(sourceFileRecordSchema),
-    methods: schemas/* array */.YO(methodRecordSchema),
-    endpoints: schemas/* array */.YO(endpointRecordSchema),
-    guards: schemas/* array */.YO(guardRecordSchema),
-    repositoryBindings: schemas/* array */.YO(repositoryBindingRecordSchema),
-    entities: schemas/* array */.YO(typeOrmEntityRecordSchema),
-    evidence: schemas/* array */.YO(evidenceRecordSchema),
+    resultState: schemas/* enum */.k5n(ANALYSIS_RESULT_STATES),
+    sourceFiles: schemas/* array */.YOg(sourceFileRecordSchema),
+    methods: schemas/* array */.YOg(methodRecordSchema),
+    endpoints: schemas/* array */.YOg(endpointRecordSchema),
+    guards: schemas/* array */.YOg(guardRecordSchema),
+    repositoryBindings: schemas/* array */.YOg(repositoryBindingRecordSchema),
+    entities: schemas/* array */.YOg(typeOrmEntityRecordSchema),
+    evidence: schemas/* array */.YOg(evidenceRecordSchema),
 };
-const analysisDocumentV1Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V1_VERSION),
+const analysisDocumentV1Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V1_VERSION),
     ...commonAnalysisShape,
     analysisRun: analysisRunRecordV1Schema,
-    classes: schemas/* array */.YO(classRecordV1Schema),
-    tables: schemas/* array */.YO(tableRecordV1Schema),
-    assertions: schemas/* array */.YO(assertionRecordV1Schema),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV1Schema),
+    classes: schemas/* array */.YOg(classRecordV1Schema),
+    tables: schemas/* array */.YOg(tableRecordV1Schema),
+    assertions: schemas/* array */.YOg(assertionRecordV1Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV1Schema),
 })
     .strict();
-const analysisDocumentV2Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V2_VERSION),
+const analysisDocumentV2Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V2_VERSION),
     ...commonAnalysisShape,
     analysisRun: analysisRunRecordV2Schema,
-    classes: schemas/* array */.YO(classRecordSchema),
-    tables: schemas/* array */.YO(tableRecordSchema),
-    assertions: schemas/* array */.YO(assertionRecordV2Schema),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV2Schema),
-    modules: schemas/* array */.YO(moduleRecordSchema),
-    globalGuardRegistrations: schemas/* array */.YO(globalGuardRegistrationRecordSchema),
-    contractTypes: schemas/* array */.YO(contractTypeRecordSchema),
-    contractFields: schemas/* array */.YO(contractFieldRecordSchema),
-    requestParameters: schemas/* array */.YO(requestParameterRecordSchema),
-    responseContracts: schemas/* array */.YO(responseContractRecordSchema),
-    entityColumns: schemas/* array */.YO(entityColumnRecordSchema),
-    requestFieldOrigins: schemas/* array */.YO(requestFieldOriginRecordSchema),
-    columnInfluences: schemas/* array */.YO(columnInfluenceRecordSchema),
-    globalGuardAnalysis: schemas/* object */.Ik({
-        completeness: schemas/* enum */.k5(GLOBAL_ANALYSIS_COMPLETENESS_STATES),
-        state: schemas/* enum */.k5(GLOBAL_GUARD_STATES),
+    classes: schemas/* array */.YOg(classRecordSchema),
+    tables: schemas/* array */.YOg(tableRecordSchema),
+    assertions: schemas/* array */.YOg(assertionRecordV2Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV2Schema),
+    modules: schemas/* array */.YOg(moduleRecordSchema),
+    globalGuardRegistrations: schemas/* array */.YOg(globalGuardRegistrationRecordSchema),
+    contractTypes: schemas/* array */.YOg(contractTypeRecordSchema),
+    contractFields: schemas/* array */.YOg(contractFieldRecordSchema),
+    requestParameters: schemas/* array */.YOg(requestParameterRecordSchema),
+    responseContracts: schemas/* array */.YOg(responseContractRecordSchema),
+    entityColumns: schemas/* array */.YOg(entityColumnRecordSchema),
+    requestFieldOrigins: schemas/* array */.YOg(requestFieldOriginRecordSchema),
+    columnInfluences: schemas/* array */.YOg(columnInfluenceRecordSchema),
+    globalGuardAnalysis: schemas/* object */.Ikc({
+        completeness: schemas/* enum */.k5n(GLOBAL_ANALYSIS_COMPLETENESS_STATES),
+        state: schemas/* enum */.k5n(GLOBAL_GUARD_STATES),
     })
         .strict(),
 })
     .strict();
-const analysisDocumentV3Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V3_VERSION),
+const analysisDocumentV3Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V3_VERSION),
     ...commonAnalysisShape,
     analysisRun: analysisRunRecordV3Schema,
-    classes: schemas/* array */.YO(classRecordSchema),
-    tables: schemas/* array */.YO(tableRecordSchema),
-    assertions: schemas/* array */.YO(assertionRecordV3Schema),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV3Schema),
-    modules: schemas/* array */.YO(moduleRecordSchema),
-    globalGuardRegistrations: schemas/* array */.YO(globalGuardRegistrationRecordSchema),
-    contractTypes: schemas/* array */.YO(contractTypeRecordSchema),
-    contractFields: schemas/* array */.YO(contractFieldRecordSchema),
-    requestParameters: schemas/* array */.YO(requestParameterRecordSchema),
-    responseContracts: schemas/* array */.YO(responseContractRecordSchema),
-    entityColumns: schemas/* array */.YO(entityColumnRecordSchema),
-    requestFieldOrigins: schemas/* array */.YO(requestFieldOriginRecordSchema),
-    columnInfluences: schemas/* array */.YO(columnInfluenceRecordSchema),
-    globalGuardAnalysis: schemas/* object */.Ik({
-        completeness: schemas/* enum */.k5(GLOBAL_ANALYSIS_COMPLETENESS_STATES),
-        state: schemas/* enum */.k5(GLOBAL_GUARD_STATES),
+    classes: schemas/* array */.YOg(classRecordSchema),
+    tables: schemas/* array */.YOg(tableRecordSchema),
+    assertions: schemas/* array */.YOg(assertionRecordV3Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV3Schema),
+    modules: schemas/* array */.YOg(moduleRecordSchema),
+    globalGuardRegistrations: schemas/* array */.YOg(globalGuardRegistrationRecordSchema),
+    contractTypes: schemas/* array */.YOg(contractTypeRecordSchema),
+    contractFields: schemas/* array */.YOg(contractFieldRecordSchema),
+    requestParameters: schemas/* array */.YOg(requestParameterRecordSchema),
+    responseContracts: schemas/* array */.YOg(responseContractRecordSchema),
+    entityColumns: schemas/* array */.YOg(entityColumnRecordSchema),
+    requestFieldOrigins: schemas/* array */.YOg(requestFieldOriginRecordSchema),
+    columnInfluences: schemas/* array */.YOg(columnInfluenceRecordSchema),
+    globalGuardAnalysis: schemas/* object */.Ikc({
+        completeness: schemas/* enum */.k5n(GLOBAL_ANALYSIS_COMPLETENESS_STATES),
+        state: schemas/* enum */.k5n(GLOBAL_GUARD_STATES),
     })
         .strict(),
-    applications: schemas/* array */.YO(applicationRecordSchema),
-    interactions: schemas/* array */.YO(interactionRecordSchema),
-    interactionHandlers: schemas/* array */.YO(interactionHandlerRecordSchema),
+    applications: schemas/* array */.YOg(applicationRecordSchema),
+    interactions: schemas/* array */.YOg(interactionRecordSchema),
+    interactionHandlers: schemas/* array */.YOg(interactionHandlerRecordSchema),
     interactionAnalysis: interactionAnalysisMetadataSchema,
 })
     .strict();
 const analysisDocumentV4Schema = analysisDocumentV3Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V4_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV4Schema),
-    interactionHandlerDispatches: schemas/* array */.YO(jobQueueHandlerDispatchRecordSchema),
-    interactionHandlerBranches: schemas/* array */.YO(jobQueueHandlerBranchRecordSchema),
-    interactionHandlerBranchEffects: schemas/* array */.YO(jobQueueHandlerBranchEffectRecordV4Schema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V4_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV4Schema),
+    interactionHandlerDispatches: schemas/* array */.YOg(jobQueueHandlerDispatchRecordSchema),
+    interactionHandlerBranches: schemas/* array */.YOg(jobQueueHandlerBranchRecordSchema),
+    interactionHandlerBranchEffects: schemas/* array */.YOg(jobQueueHandlerBranchEffectRecordV4Schema),
 });
 const analysisDocumentV5Schema = analysisDocumentV4Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V5_VERSION),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V5_VERSION),
     analysisRun: analysisRunRecordSchema,
-    diagnostics: schemas/* array */.YO(diagnosticRecordV5Schema),
-    authorizationMetadata: schemas/* array */.YO(authorizationMetadataRecordSchema),
-    authorizationEnforcements: schemas/* array */.YO(authorizationEnforcementRecordSchema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV5Schema),
+    authorizationMetadata: schemas/* array */.YOg(authorizationMetadataRecordSchema),
+    authorizationEnforcements: schemas/* array */.YOg(authorizationEnforcementRecordSchema),
 });
 const analysisDocumentV6Schema = analysisDocumentV5Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V6_VERSION),
-    assertions: schemas/* array */.YO(assertionRecordSchema),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV6Schema),
-    interactionHandlerBranchEffects: schemas/* array */.YO(jobQueueHandlerBranchEffectRecordSchema),
-    resourceAccesses: schemas/* array */.YO(resourceAccessRecordV6Schema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V6_VERSION),
+    assertions: schemas/* array */.YOg(assertionRecordSchema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV6Schema),
+    interactionHandlerBranchEffects: schemas/* array */.YOg(jobQueueHandlerBranchEffectRecordSchema),
+    resourceAccesses: schemas/* array */.YOg(resourceAccessRecordV6Schema),
     resourceAccessAnalysis: resourceAccessAnalysisMetadataV6Schema,
 });
 const analysisDocumentV7Schema = analysisDocumentV6Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V7_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV7Schema),
-    resourceAccesses: schemas/* array */.YO(resourceAccessRecordSchema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V7_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV7Schema),
+    resourceAccesses: schemas/* array */.YOg(resourceAccessRecordSchema),
     resourceAccessAnalysis: resourceAccessAnalysisMetadataSchema,
-    criticalSections: schemas/* array */.YO(criticalSectionRecordSchema),
+    criticalSections: schemas/* array */.YOg(criticalSectionRecordSchema),
 });
 const analysisDocumentV8Schema = analysisDocumentV7Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V8_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordSchema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V8_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordSchema),
 });
-const analysisDocumentSchema = schemas/* discriminatedUnion */.gM('schemaVersion', [
+const analysisDocumentSchema = schemas/* discriminatedUnion */.gMt('schemaVersion', [
     analysisDocumentV1Schema,
     analysisDocumentV2Schema,
     analysisDocumentV3Schema,
@@ -2983,51 +2983,51 @@ function isIsoTimestamp(value) {
 const commonRunShape = {
     analysisId: stableIdSchema,
     repositoryPath: nonEmptyStringSchema,
-    repositoryRevision: schemas/* string */.Yj().min(1).nullable(),
-    startedAt: schemas/* string */.Yj().refine(isIsoTimestamp, 'Expected an ISO-8601 timestamp with a zone.'),
-    endedAt: schemas/* string */.Yj()
+    repositoryRevision: schemas/* string */.YjP().min(1).nullable(),
+    startedAt: schemas/* string */.YjP().refine(isIsoTimestamp, 'Expected an ISO-8601 timestamp with a zone.'),
+    endedAt: schemas/* string */.YjP()
         .refine(isIsoTimestamp, 'Expected an ISO-8601 timestamp with a zone.')
         .optional(),
     durationMs: nonNegativeIntegerSchema.optional(),
-    resultState: schemas/* enum */.k5(ANALYSIS_RESULT_STATES),
+    resultState: schemas/* enum */.k5n(ANALYSIS_RESULT_STATES),
     tool: toolMetadataSchema,
 };
-const effectiveProjectConfigurationV2Schema = schemas/* object */.Ik({
-    source: schemas/* union */.KC([
-        schemas/* object */.Ik({
-            kind: schemas/* literal */.eu('none'),
-            path: schemas/* null */.ch(),
-            fileVersion: schemas/* null */.ch(),
+const effectiveProjectConfigurationV2Schema = schemas/* object */.Ikc({
+    source: schemas/* union */.KCZ([
+        schemas/* object */.Ikc({
+            kind: schemas/* literal */.euz('none'),
+            path: schemas/* null */.chJ(),
+            fileVersion: schemas/* null */.chJ(),
         })
             .strict(),
-        schemas/* object */.Ik({
-            kind: schemas/* enum */.k5(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
+        schemas/* object */.Ikc({
+            kind: schemas/* enum */.k5n(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
             path: nonEmptyStringSchema,
-            fileVersion: schemas/* union */.KC([schemas/* literal */.eu(1), schemas/* literal */.eu(2)]),
+            fileVersion: schemas/* union */.KCZ([schemas/* literal */.euz(1), schemas/* literal */.euz(2)]),
         })
             .strict(),
     ]),
-    analysis: schemas/* object */.Ik({
-        maxCallDepth: schemas/* number */.ai().int().min(1).max(3),
-        rawSqlDialect: schemas/* enum */.k5(RAW_SQL_DIALECTS).nullable(),
+    analysis: schemas/* object */.Ikc({
+        maxCallDepth: schemas/* number */.aig().int().min(1).max(3),
+        rawSqlDialect: schemas/* enum */.k5n(RAW_SQL_DIALECTS).nullable(),
     })
         .strict(),
-    output: schemas/* object */.Ik({ directory: nonEmptyStringSchema }).strict(),
-    rules: schemas/* array */.YO(normalizedPolicyRuleConfigurationSchema),
-    reports: schemas/* object */.Ik({
-        policy: schemas/* object */.Ik({ enabled: schemas/* boolean */.zM() }).strict(),
-        graph: schemas/* object */.Ik({
-            enabled: schemas/* boolean */.zM(),
-            maxNodesPerEndpoint: schemas/* number */.ai().int().min(10).max(500),
-            maxEdgesPerEndpoint: schemas/* number */.ai().int().min(10).max(1_000),
+    output: schemas/* object */.Ikc({ directory: nonEmptyStringSchema }).strict(),
+    rules: schemas/* array */.YOg(normalizedPolicyRuleConfigurationSchema),
+    reports: schemas/* object */.Ikc({
+        policy: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).strict(),
+        graph: schemas/* object */.Ikc({
+            enabled: schemas/* boolean */.zMY(),
+            maxNodesPerEndpoint: schemas/* number */.aig().int().min(10).max(500),
+            maxEdgesPerEndpoint: schemas/* number */.aig().int().min(10).max(1_000),
         })
             .strict(),
-        controls: schemas/* object */.Ik({ enabled: schemas/* boolean */.zM() }).strict(),
-        openapi: schemas/* object */.Ik({
-            enabled: schemas/* boolean */.zM(),
+        controls: schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).strict(),
+        openapi: schemas/* object */.Ikc({
+            enabled: schemas/* boolean */.zMY(),
             documentPath: nonEmptyStringSchema.nullable(),
-            pathPrefix: schemas/* string */.Yj(),
-            includeEvidence: schemas/* boolean */.zM(),
+            pathPrefix: schemas/* string */.YjP(),
+            includeEvidence: schemas/* boolean */.zMY(),
         })
             .strict(),
     })
@@ -3035,96 +3035,96 @@ const effectiveProjectConfigurationV2Schema = schemas/* object */.Ik({
 })
     .strict();
 const effectiveProjectConfigurationV3Schema = effectiveProjectConfigurationV2Schema.extend({
-    source: schemas/* union */.KC([
-        schemas/* object */.Ik({
-            kind: schemas/* literal */.eu('none'),
-            path: schemas/* null */.ch(),
-            fileVersion: schemas/* null */.ch(),
+    source: schemas/* union */.KCZ([
+        schemas/* object */.Ikc({
+            kind: schemas/* literal */.euz('none'),
+            path: schemas/* null */.chJ(),
+            fileVersion: schemas/* null */.chJ(),
         })
             .strict(),
-        schemas/* object */.Ik({
-            kind: schemas/* enum */.k5(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
+        schemas/* object */.Ikc({
+            kind: schemas/* enum */.k5n(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
             path: nonEmptyStringSchema,
-            fileVersion: schemas/* union */.KC([schemas/* literal */.eu(1), schemas/* literal */.eu(2), schemas/* literal */.eu(3)]),
+            fileVersion: schemas/* union */.KCZ([schemas/* literal */.euz(1), schemas/* literal */.euz(2), schemas/* literal */.euz(3)]),
         })
             .strict(),
     ]),
-    analysis: schemas/* object */.Ik({
-        maxCallDepth: schemas/* number */.ai().int().min(1).max(3),
-        rawSqlDialect: schemas/* enum */.k5(RAW_SQL_DIALECTS).nullable(),
+    analysis: schemas/* object */.Ikc({
+        maxCallDepth: schemas/* number */.aig().int().min(1).max(3),
+        rawSqlDialect: schemas/* enum */.k5n(RAW_SQL_DIALECTS).nullable(),
         interactions: interactionTraversalConfigurationSchema,
     })
         .strict(),
 });
 const effectiveProjectConfigurationV4Schema = effectiveProjectConfigurationV3Schema.extend({
-    source: schemas/* union */.KC([
-        schemas/* object */.Ik({
-            kind: schemas/* literal */.eu('none'),
-            path: schemas/* null */.ch(),
-            fileVersion: schemas/* null */.ch(),
+    source: schemas/* union */.KCZ([
+        schemas/* object */.Ikc({
+            kind: schemas/* literal */.euz('none'),
+            path: schemas/* null */.chJ(),
+            fileVersion: schemas/* null */.chJ(),
         })
             .strict(),
-        schemas/* object */.Ik({
-            kind: schemas/* enum */.k5(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
+        schemas/* object */.Ikc({
+            kind: schemas/* enum */.k5n(PROJECT_CONFIGURATION_SOURCE_KINDS).exclude(['none']),
             path: nonEmptyStringSchema,
-            fileVersion: schemas/* union */.KC([schemas/* literal */.eu(1), schemas/* literal */.eu(2), schemas/* literal */.eu(3), schemas/* literal */.eu(4)]),
+            fileVersion: schemas/* union */.KCZ([schemas/* literal */.euz(1), schemas/* literal */.euz(2), schemas/* literal */.euz(3), schemas/* literal */.euz(4)]),
         })
             .strict(),
     ]),
-    analysis: schemas/* object */.Ik({
-        maxCallDepth: schemas/* number */.ai().int().min(1).max(3),
-        rawSqlDialect: schemas/* enum */.k5(RAW_SQL_DIALECTS).nullable(),
+    analysis: schemas/* object */.Ikc({
+        maxCallDepth: schemas/* number */.aig().int().min(1).max(3),
+        rawSqlDialect: schemas/* enum */.k5n(RAW_SQL_DIALECTS).nullable(),
         interactions: interactionTraversalConfigurationSchema,
         authorization: authorizationAnalysisConfigurationSchema,
     })
         .strict(),
 });
-const runDocumentV1Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V1_VERSION),
+const runDocumentV1Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V1_VERSION),
     ...commonRunShape,
     configuration: analysisConfigurationV1Schema,
-    diagnostics: schemas/* array */.YO(diagnosticRecordV1Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV1Schema),
 })
     .strict();
-const runDocumentV2Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V2_VERSION),
+const runDocumentV2Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V2_VERSION),
     ...commonRunShape,
     configuration: analysisConfigurationV2Schema,
     projectConfiguration: effectiveProjectConfigurationV2Schema.optional(),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV2Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV2Schema),
 })
     .strict();
-const runDocumentV3Schema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V3_VERSION),
+const runDocumentV3Schema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V3_VERSION),
     ...commonRunShape,
     configuration: analysisConfigurationV3Schema,
     projectConfiguration: effectiveProjectConfigurationV3Schema.optional(),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV3Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV3Schema),
 })
     .strict();
 const runDocumentV4Schema = runDocumentV3Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V4_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV4Schema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V4_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV4Schema),
 });
 const runDocumentV5Schema = runDocumentV4Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V5_VERSION),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V5_VERSION),
     configuration: analysisConfigurationSchema,
     projectConfiguration: effectiveProjectConfigurationV4Schema.optional(),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV5Schema),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV5Schema),
 });
 const runDocumentV6Schema = runDocumentV5Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V6_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV6Schema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V6_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV6Schema),
 });
 const runDocumentV7Schema = runDocumentV6Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V7_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordV7Schema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V7_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordV7Schema),
 });
 const runDocumentV8Schema = runDocumentV7Schema.extend({
-    schemaVersion: schemas/* literal */.eu(ANALYSIS_SCHEMA_V8_VERSION),
-    diagnostics: schemas/* array */.YO(diagnosticRecordSchema),
+    schemaVersion: schemas/* literal */.euz(ANALYSIS_SCHEMA_V8_VERSION),
+    diagnostics: schemas/* array */.YOg(diagnosticRecordSchema),
 });
-const runDocumentSchema = schemas/* discriminatedUnion */.gM('schemaVersion', [
+const runDocumentSchema = schemas/* discriminatedUnion */.gMt('schemaVersion', [
     runDocumentV1Schema,
     runDocumentV2Schema,
     runDocumentV3Schema,
@@ -3134,44 +3134,44 @@ const runDocumentSchema = schemas/* discriminatedUnion */.gM('schemaVersion', [
     runDocumentV7Schema,
     runDocumentV8Schema,
 ]);
-const endpointTraceGuardSchema = schemas/* object */.Ik({
+const endpointTraceGuardSchema = schemas/* object */.Ikc({
     guardId: stableIdSchema,
     name: nonEmptyStringSchema,
-    scope: schemas/* enum */.k5(GUARD_SCOPES),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    scope: schemas/* enum */.k5n(GUARD_SCOPES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const endpointTraceStepSchema = schemas/* object */.Ik({
+const endpointTraceStepSchema = schemas/* object */.Ikc({
     fromId: stableIdSchema,
-    relation: schemas/* enum */.k5(ASSERTION_PREDICATES),
+    relation: schemas/* enum */.k5n(ASSERTION_PREDICATES),
     toId: stableIdSchema.nullable(),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const endpointTraceTerminalSchema = schemas/* object */.Ik({
+const endpointTraceTerminalSchema = schemas/* object */.Ikc({
     methodId: stableIdSchema,
-    direction: schemas/* enum */.k5(TABLE_ACCESS_DIRECTIONS),
+    direction: schemas/* enum */.k5n(TABLE_ACCESS_DIRECTIONS),
     tableId: stableIdSchema,
     tableName: nonEmptyStringSchema,
-    causalClass: schemas/* enum */.k5(TRACE_CAUSAL_CLASSES).optional(),
+    causalClass: schemas/* enum */.k5n(TRACE_CAUSAL_CLASSES).optional(),
 })
     .strict();
-const resourceAccessTraceTerminalSchema = schemas/* object */.Ik({
+const resourceAccessTraceTerminalSchema = schemas/* object */.Ikc({
     methodId: kindPrefixedStableIdSchema('method'),
     resourceAccessId: kindPrefixedStableIdSchema('resource_access'),
-    resourceKind: schemas/* enum */.k5(RESOURCE_KINDS),
-    operation: schemas/* enum */.k5(RESOURCE_OPERATIONS),
-    technology: schemas/* enum */.k5(RESOURCE_TECHNOLOGIES),
+    resourceKind: schemas/* enum */.k5n(RESOURCE_KINDS),
+    operation: schemas/* enum */.k5n(RESOURCE_OPERATIONS),
+    technology: schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES),
     target: resourceTargetSchema,
     selector: resourceTargetSchema.nullable(),
-    causalClass: schemas/* enum */.k5(TRACE_CAUSAL_CLASSES),
+    causalClass: schemas/* enum */.k5n(TRACE_CAUSAL_CLASSES),
 })
     .strict();
-const endpointTraceViewSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* enum */.k5([
+const endpointTraceViewSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* enum */.k5n([
         ANALYSIS_SCHEMA_V1_VERSION,
         ANALYSIS_SCHEMA_V2_VERSION,
         ANALYSIS_SCHEMA_V3_VERSION,
@@ -3182,33 +3182,33 @@ const endpointTraceViewSchema = schemas/* object */.Ik({
         ANALYSIS_SCHEMA_V8_VERSION,
     ]),
     analysisId: stableIdSchema,
-    endpoint: schemas/* object */.Ik({
+    endpoint: schemas/* object */.Ikc({
         id: stableIdSchema,
-        httpMethod: schemas/* enum */.k5(HTTP_METHODS),
-        path: schemas/* string */.Yj().startsWith('/'),
+        httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
+        path: schemas/* string */.YjP().startsWith('/'),
     })
         .strict(),
-    directGuardState: schemas/* enum */.k5(DIRECT_GUARD_STATES),
-    globalGuardState: schemas/* enum */.k5(GLOBAL_GUARD_STATES),
-    effectiveGuardState: schemas/* enum */.k5(EFFECTIVE_GUARD_STATES),
-    guards: schemas/* array */.YO(endpointTraceGuardSchema),
-    steps: schemas/* array */.YO(endpointTraceStepSchema),
-    terminals: schemas/* array */.YO(endpointTraceTerminalSchema),
-    resourceTerminals: schemas/* array */.YO(resourceAccessTraceTerminalSchema).optional(),
-    diagnosticIds: schemas/* array */.YO(stableIdSchema),
-    causalSummary: schemas/* object */.Ik({
-        synchronousEffects: schemas/* array */.YO(endpointTraceTerminalSchema),
-        localInteractionEffects: schemas/* array */.YO(endpointTraceTerminalSchema),
-        criticalSectionConditionalEffects: schemas/* array */.YO(endpointTraceTerminalSchema).optional(),
-        distributedConditionalEffects: schemas/* array */.YO(endpointTraceTerminalSchema),
-        outboundInteractionIds: schemas/* array */.YO(stableIdSchema),
-        localInteractionIds: schemas/* array */.YO(stableIdSchema),
-        distributedInteractionIds: schemas/* array */.YO(stableIdSchema).optional(),
-        jobQueueBranchIds: schemas/* array */.YO(kindPrefixedStableIdSchema('interaction_handler_branch'))
+    directGuardState: schemas/* enum */.k5n(DIRECT_GUARD_STATES),
+    globalGuardState: schemas/* enum */.k5n(GLOBAL_GUARD_STATES),
+    effectiveGuardState: schemas/* enum */.k5n(EFFECTIVE_GUARD_STATES),
+    guards: schemas/* array */.YOg(endpointTraceGuardSchema),
+    steps: schemas/* array */.YOg(endpointTraceStepSchema),
+    terminals: schemas/* array */.YOg(endpointTraceTerminalSchema),
+    resourceTerminals: schemas/* array */.YOg(resourceAccessTraceTerminalSchema).optional(),
+    diagnosticIds: schemas/* array */.YOg(stableIdSchema),
+    causalSummary: schemas/* object */.Ikc({
+        synchronousEffects: schemas/* array */.YOg(endpointTraceTerminalSchema),
+        localInteractionEffects: schemas/* array */.YOg(endpointTraceTerminalSchema),
+        criticalSectionConditionalEffects: schemas/* array */.YOg(endpointTraceTerminalSchema).optional(),
+        distributedConditionalEffects: schemas/* array */.YOg(endpointTraceTerminalSchema),
+        outboundInteractionIds: schemas/* array */.YOg(stableIdSchema),
+        localInteractionIds: schemas/* array */.YOg(stableIdSchema),
+        distributedInteractionIds: schemas/* array */.YOg(stableIdSchema).optional(),
+        jobQueueBranchIds: schemas/* array */.YOg(kindPrefixedStableIdSchema('interaction_handler_branch'))
             .optional(),
-        completeness: schemas/* object */.Ik({
-            state: schemas/* enum */.k5(['complete', 'incomplete']),
-            diagnosticCodes: schemas/* array */.YO(schemas/* enum */.k5(DIAGNOSTIC_CODES)),
+        completeness: schemas/* object */.Ikc({
+            state: schemas/* enum */.k5n(['complete', 'incomplete']),
+            diagnosticCodes: schemas/* array */.YOg(schemas/* enum */.k5n(DIAGNOSTIC_CODES)),
         })
             .strict(),
     })
@@ -3245,8 +3245,8 @@ const endpointTraceViewSchema = schemas/* object */.Ik({
         });
     }
 });
-const interactionHandlerTraceViewSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* enum */.k5([
+const interactionHandlerTraceViewSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* enum */.k5n([
         ANALYSIS_SCHEMA_V1_VERSION,
         ANALYSIS_SCHEMA_V2_VERSION,
         ANALYSIS_SCHEMA_V3_VERSION,
@@ -3258,10 +3258,10 @@ const interactionHandlerTraceViewSchema = schemas/* object */.Ik({
     ]),
     analysisId: stableIdSchema,
     handler: interactionHandlerRecordSchema,
-    steps: schemas/* array */.YO(endpointTraceStepSchema),
-    terminals: schemas/* array */.YO(endpointTraceTerminalSchema),
-    resourceTerminals: schemas/* array */.YO(resourceAccessTraceTerminalSchema).optional(),
-    diagnosticIds: schemas/* array */.YO(stableIdSchema),
+    steps: schemas/* array */.YOg(endpointTraceStepSchema),
+    terminals: schemas/* array */.YOg(endpointTraceTerminalSchema),
+    resourceTerminals: schemas/* array */.YOg(resourceAccessTraceTerminalSchema).optional(),
+    diagnosticIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict()
     .superRefine((trace, context) => {
@@ -18352,94 +18352,94 @@ const CI_ANNOTATION_CATEGORIES = [
 
 
 
-const nonEmptyString = schemas/* string */.Yj().min(1);
-const count = schemas/* number */.ai().int().nonnegative();
-const ciEvidenceLocationSchema = schemas/* object */.Ik({
-    side: schemas/* enum */.k5(CI_EVIDENCE_SIDES),
+const nonEmptyString = schemas/* string */.YjP().min(1);
+const count = schemas/* number */.aig().int().nonnegative();
+const ciEvidenceLocationSchema = schemas/* object */.Ikc({
+    side: schemas/* enum */.k5n(CI_EVIDENCE_SIDES),
     evidenceId: stableIdSchema,
     fileId: stableIdSchema,
     path: repositoryRelativePathSchema,
-    startLine: schemas/* number */.ai().int().positive(),
-    startColumn: schemas/* number */.ai().int().positive(),
-    endLine: schemas/* number */.ai().int().positive(),
-    endColumn: schemas/* number */.ai().int().positive(),
-    role: schemas/* enum */.k5(EVIDENCE_ROLES),
+    startLine: schemas/* number */.aig().int().positive(),
+    startColumn: schemas/* number */.aig().int().positive(),
+    endLine: schemas/* number */.aig().int().positive(),
+    endColumn: schemas/* number */.aig().int().positive(),
+    role: schemas/* enum */.k5n(EVIDENCE_ROLES),
     contentHash: contentHashSchema,
 })
     .strict()
     .refine(({ startLine, startColumn, endLine, endColumn }) => endLine > startLine || (endLine === startLine && endColumn >= startColumn), 'Evidence end must not precede its start.');
-const analysisProvenanceSchema = schemas/* object */.Ik({
+const analysisProvenanceSchema = schemas/* object */.Ikc({
     analysisId: stableIdSchema,
     schemaVersion: nonEmptyString,
-    resultState: schemas/* enum */.k5(['completed', 'completed_with_gaps']),
+    resultState: schemas/* enum */.k5n(['completed', 'completed_with_gaps']),
     repositoryRevision: nonEmptyString.nullable(),
-    tool: schemas/* object */.Ik({ name: nonEmptyString, version: nonEmptyString, typescriptVersion: nonEmptyString })
+    tool: schemas/* object */.Ikc({ name: nonEmptyString, version: nonEmptyString, typescriptVersion: nonEmptyString })
         .strict(),
     configurationFingerprint: contentHashSchema,
     artifactFingerprint: contentHashSchema,
     sourceFileCount: count,
 })
     .strict();
-const inputArtifactSchema = schemas/* object */.Ik({
-    kind: schemas/* enum */.k5(CI_INPUT_ARTIFACT_KINDS),
+const inputArtifactSchema = schemas/* object */.Ikc({
+    kind: schemas/* enum */.k5n(CI_INPUT_ARTIFACT_KINDS),
     schemaVersion: nonEmptyString,
     artifactFingerprint: contentHashSchema,
 })
     .strict();
-const endpointChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(ENDPOINT_CHANGE_KINDS),
-    httpMethod: schemas/* enum */.k5(HTTP_METHODS),
+const endpointChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(ENDPOINT_CHANGE_KINDS),
+    httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
     path: nonEmptyString,
     routeSlotKey: nonEmptyString,
-    reasons: schemas/* array */.YO(schemas/* enum */.k5(ENDPOINT_CHANGE_REASONS)).min(1),
-    baselineEndpointIds: schemas/* array */.YO(stableIdSchema),
-    candidateEndpointIds: schemas/* array */.YO(stableIdSchema),
-    evidence: schemas/* array */.YO(ciEvidenceLocationSchema),
+    reasons: schemas/* array */.YOg(schemas/* enum */.k5n(ENDPOINT_CHANGE_REASONS)).min(1),
+    baselineEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    candidateEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    evidence: schemas/* array */.YOg(ciEvidenceLocationSchema),
 })
     .strict();
-const impactedEndpointSchema = schemas/* object */.Ik({
-    httpMethod: schemas/* enum */.k5(HTTP_METHODS),
+const impactedEndpointSchema = schemas/* object */.Ikc({
+    httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
     path: nonEmptyString,
     routeSlotKey: nonEmptyString,
-    direct: schemas/* boolean */.zM(),
-    reasonCodes: schemas/* array */.YO(schemas/* enum */.k5(IMPACT_REASON_CODES)).min(1),
-    baselineEndpointIds: schemas/* array */.YO(stableIdSchema),
-    candidateEndpointIds: schemas/* array */.YO(stableIdSchema),
-    evidence: schemas/* array */.YO(ciEvidenceLocationSchema),
+    direct: schemas/* boolean */.zMY(),
+    reasonCodes: schemas/* array */.YOg(schemas/* enum */.k5n(IMPACT_REASON_CODES)).min(1),
+    baselineEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    candidateEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    evidence: schemas/* array */.YOg(ciEvidenceLocationSchema),
 })
     .strict();
-const policyResultSchema = schemas/* object */.Ik({
-    ruleId: schemas/* enum */.k5(POLICY_RULE_IDS),
-    severity: schemas/* enum */.k5(POLICY_SEVERITIES),
-    outcome: schemas/* enum */.k5(POLICY_OUTCOMES),
-    blocking: schemas/* boolean */.zM(),
-    reasonCode: schemas/* enum */.k5(POLICY_REASON_CODES),
+const policyResultSchema = schemas/* object */.Ikc({
+    ruleId: schemas/* enum */.k5n(POLICY_RULE_IDS),
+    severity: schemas/* enum */.k5n(POLICY_SEVERITIES),
+    outcome: schemas/* enum */.k5n(POLICY_OUTCOMES),
+    blocking: schemas/* boolean */.zMY(),
+    reasonCode: schemas/* enum */.k5n(POLICY_REASON_CODES),
     message: nonEmptyString,
     subjectKey: nonEmptyString,
     subjectDisplayName: nonEmptyString,
-    canonicalIds: schemas/* array */.YO(stableIdSchema).min(1),
-    evidence: schemas/* array */.YO(ciEvidenceLocationSchema),
+    canonicalIds: schemas/* array */.YOg(stableIdSchema).min(1),
+    evidence: schemas/* array */.YOg(ciEvidenceLocationSchema),
 })
     .strict();
-const diagnosticChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(['new', 'resolved', 'changed']),
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES),
-    severity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES),
+const diagnosticChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(['new', 'resolved', 'changed']),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES),
+    severity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES),
     message: nonEmptyString,
     diagnosticId: stableIdSchema,
     subjectKey: nonEmptyString.nullable(),
-    evidence: schemas/* array */.YO(ciEvidenceLocationSchema),
+    evidence: schemas/* array */.YOg(ciEvidenceLocationSchema),
 })
     .strict();
-const gapSchema = schemas/* object */.Ik({
-    code: schemas/* enum */.k5(CI_GAP_CODES),
-    side: schemas/* enum */.k5(CI_EVIDENCE_SIDES).nullable(),
+const gapSchema = schemas/* object */.Ikc({
+    code: schemas/* enum */.k5n(CI_GAP_CODES),
+    side: schemas/* enum */.k5n(CI_EVIDENCE_SIDES).nullable(),
     message: nonEmptyString,
-    canonicalIds: schemas/* array */.YO(stableIdSchema),
-    evidence: schemas/* array */.YO(ciEvidenceLocationSchema),
+    canonicalIds: schemas/* array */.YOg(stableIdSchema),
+    evidence: schemas/* array */.YOg(ciEvidenceLocationSchema),
 })
     .strict();
-const ciPolicySummarySchema = schemas/* object */.Ik({
+const ciPolicySummarySchema = schemas/* object */.Ikc({
     passed: count,
     failed: count,
     unknown: count,
@@ -18449,10 +18449,10 @@ const ciPolicySummarySchema = schemas/* object */.Ik({
     blocking: count,
 })
     .strict();
-const ciEvaluationSummarySchema = schemas/* object */.Ik({
-    endpointChanges: schemas/* object */.Ik({ added: count, removed: count, modified: count, total: count })
+const ciEvaluationSummarySchema = schemas/* object */.Ikc({
+    endpointChanges: schemas/* object */.Ikc({ added: count, removed: count, modified: count, total: count })
         .strict(),
-    potentialImpact: schemas/* object */.Ik({
+    potentialImpact: schemas/* object */.Ikc({
         impactedEndpointSlots: count,
         directlyChangedEndpointSlots: count,
         transitivelyImpactedEndpointSlots: count,
@@ -18460,7 +18460,7 @@ const ciEvaluationSummarySchema = schemas/* object */.Ik({
     })
         .strict(),
     policy: ciPolicySummarySchema,
-    diagnostics: schemas/* object */.Ik({
+    diagnostics: schemas/* object */.Ikc({
         newOrChangedInfo: count,
         newOrChangedWarnings: count,
         newOrChangedErrors: count,
@@ -18472,32 +18472,32 @@ const ciEvaluationSummarySchema = schemas/* object */.Ik({
     gaps: count,
 })
     .strict();
-const ciEvaluationDocumentSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(CI_EVALUATION_SCHEMA_VERSION),
+const ciEvaluationDocumentSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(CI_EVALUATION_SCHEMA_VERSION),
     evaluationId: stableIdSchema,
-    outcome: schemas/* enum */.k5(CI_EVALUATION_OUTCOMES),
-    provenance: schemas/* object */.Ik({
+    outcome: schemas/* enum */.k5n(CI_EVALUATION_OUTCOMES),
+    provenance: schemas/* object */.Ikc({
         baseline: analysisProvenanceSchema,
         candidate: analysisProvenanceSchema,
-        inputs: schemas/* array */.YO(inputArtifactSchema).length(3),
+        inputs: schemas/* array */.YOg(inputArtifactSchema).length(3),
     })
         .strict(),
     summary: ciEvaluationSummarySchema,
-    endpointChanges: schemas/* array */.YO(endpointChangeSchema),
-    impactedEndpoints: schemas/* array */.YO(impactedEndpointSchema),
-    policyResults: schemas/* array */.YO(policyResultSchema),
-    diagnosticChanges: schemas/* array */.YO(diagnosticChangeSchema),
-    gaps: schemas/* array */.YO(gapSchema),
+    endpointChanges: schemas/* array */.YOg(endpointChangeSchema),
+    impactedEndpoints: schemas/* array */.YOg(impactedEndpointSchema),
+    policyResults: schemas/* array */.YOg(policyResultSchema),
+    diagnosticChanges: schemas/* array */.YOg(diagnosticChangeSchema),
+    gaps: schemas/* array */.YOg(gapSchema),
 })
     .strict();
-const ciAnnotationSchema = schemas/* object */.Ik({
+const ciAnnotationSchema = schemas/* object */.Ikc({
     id: stableIdSchema,
-    category: schemas/* enum */.k5(CI_ANNOTATION_CATEGORIES),
-    level: schemas/* enum */.k5(CI_ANNOTATION_LEVELS),
+    category: schemas/* enum */.k5n(CI_ANNOTATION_CATEGORIES),
+    level: schemas/* enum */.k5n(CI_ANNOTATION_LEVELS),
     title: nonEmptyString,
     message: nonEmptyString,
     location: ciEvidenceLocationSchema.nullable(),
-    canonicalIds: schemas/* array */.YO(stableIdSchema),
+    canonicalIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
 
@@ -18790,28 +18790,28 @@ function compareSemanticKeys(left, right) {
 
 
 
-const schemas_nonEmptyStringSchema = schemas/* string */.Yj().min(1);
-const schemas_nonNegativeIntegerSchema = schemas/* number */.ai().int().nonnegative();
-const semanticKeySchema = schemas/* object */.Ik({
-    kind: schemas/* enum */.k5(SEMANTIC_KEY_KINDS),
-    components: schemas/* array */.YO(schemas/* union */.KC([schemas/* string */.Yj(), schemas/* number */.ai(), schemas/* boolean */.zM(), schemas/* null */.ch()])),
+const schemas_nonEmptyStringSchema = schemas/* string */.YjP().min(1);
+const schemas_nonNegativeIntegerSchema = schemas/* number */.aig().int().nonnegative();
+const semanticKeySchema = schemas/* object */.Ikc({
+    kind: schemas/* enum */.k5n(SEMANTIC_KEY_KINDS),
+    components: schemas/* array */.YOg(schemas/* union */.KCZ([schemas/* string */.YjP(), schemas/* number */.aig(), schemas/* boolean */.zMY(), schemas/* null */.chJ()])),
     encoded: schemas_nonEmptyStringSchema,
 })
     .strict()
     .refine(semanticKeyIsCanonical, 'Semantic key encoding does not match its tuple.');
-const factAvailabilitySchema = schemas/* enum */.k5(FACT_AVAILABILITY_STATES);
-const diffInputSnapshotSchema = schemas/* object */.Ik({
+const factAvailabilitySchema = schemas/* enum */.k5n(FACT_AVAILABILITY_STATES);
+const diffInputSnapshotSchema = schemas/* object */.Ikc({
     analysisId: stableIdSchema,
     analysisSchemaVersion: schemas_nonEmptyStringSchema,
-    resultState: schemas/* enum */.k5(ANALYSIS_RESULT_STATES)
+    resultState: schemas/* enum */.k5n(ANALYSIS_RESULT_STATES)
         .refine((state) => state === 'completed' || state === 'completed_with_gaps', 'Diff inputs must be completed analyses.'),
-    configuration: schemas/* object */.Ik({
-        maxCallDepth: schemas/* number */.ai().int().min(1).max(3),
-        maxSourceFileBytes: schemas/* number */.ai().int().positive(),
-        evidenceSnippetLimit: schemas/* number */.ai().int().positive(),
+    configuration: schemas/* object */.Ikc({
+        maxCallDepth: schemas/* number */.aig().int().min(1).max(3),
+        maxSourceFileBytes: schemas/* number */.aig().int().positive(),
+        evidenceSnippetLimit: schemas/* number */.aig().int().positive(),
     })
         .strict(),
-    facts: schemas/* object */.Ik({
+    facts: schemas/* object */.Ikc({
         directGuards: factAvailabilitySchema,
         effectiveGuards: factAvailabilitySchema,
         terminals: factAvailabilitySchema,
@@ -18823,220 +18823,220 @@ const diffInputSnapshotSchema = schemas/* object */.Ik({
         .strict(),
 })
     .strict();
-const handlerFactSchema = schemas/* object */.Ik({
+const handlerFactSchema = schemas/* object */.Ikc({
     methodId: stableIdSchema.nullable(),
     methodKey: semanticKeySchema.nullable(),
     qualifiedName: schemas_nonEmptyStringSchema.nullable(),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: schemas_nonEmptyStringSchema,
     assertionId: stableIdSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const guardFactSchema = schemas/* object */.Ik({
+const guardFactSchema = schemas/* object */.Ikc({
     guardId: stableIdSchema,
     guardKey: semanticKeySchema,
     name: schemas_nonEmptyStringSchema,
-    scope: schemas/* enum */.k5(GUARD_SCOPES),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    scope: schemas/* enum */.k5n(GUARD_SCOPES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: schemas_nonEmptyStringSchema,
     assertionId: stableIdSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const terminalContributorSchema = schemas/* object */.Ik({
+const terminalContributorSchema = schemas/* object */.Ikc({
     methodId: stableIdSchema,
     methodKey: semanticKeySchema,
     assertionId: stableIdSchema,
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const terminalFactSchema = schemas/* object */.Ik({
+const terminalFactSchema = schemas/* object */.Ikc({
     key: semanticKeySchema,
-    direction: schemas/* enum */.k5(TABLE_ACCESS_DIRECTIONS),
+    direction: schemas/* enum */.k5n(TABLE_ACCESS_DIRECTIONS),
     tableId: stableIdSchema,
     tableKey: semanticKeySchema,
     tableName: schemas_nonEmptyStringSchema,
-    status: schemas/* enum */.k5(['resolved', 'ambiguous']),
-    contributors: schemas/* array */.YO(terminalContributorSchema).min(1),
+    status: schemas/* enum */.k5n(['resolved', 'ambiguous']),
+    contributors: schemas/* array */.YOg(terminalContributorSchema).min(1),
 })
     .strict();
-const resourceAccessFactSchema = schemas/* object */.Ik({
+const resourceAccessFactSchema = schemas/* object */.Ikc({
     resourceAccessId: stableIdSchema,
     key: semanticKeySchema,
-    resourceKind: schemas/* enum */.k5(RESOURCE_KINDS),
-    operation: schemas/* enum */.k5(RESOURCE_OPERATIONS),
-    technology: schemas/* enum */.k5(RESOURCE_TECHNOLOGIES),
+    resourceKind: schemas/* enum */.k5n(RESOURCE_KINDS),
+    operation: schemas/* enum */.k5n(RESOURCE_OPERATIONS),
+    technology: schemas/* enum */.k5n(RESOURCE_TECHNOLOGIES),
     api: schemas_nonEmptyStringSchema,
     targetKey: schemas_nonEmptyStringSchema,
     selectorKey: schemas_nonEmptyStringSchema.nullable(),
-    causalClass: schemas/* enum */.k5(TRACE_CAUSAL_CLASSES),
+    causalClass: schemas/* enum */.k5n(TRACE_CAUSAL_CLASSES),
 })
     .strict();
-const authorizationFactSchema = schemas/* object */.Ik({
+const authorizationFactSchema = schemas/* object */.Ikc({
     metadataId: stableIdSchema,
     enforcementId: stableIdSchema,
     metadataKey: schemas_nonEmptyStringSchema,
-    scope: schemas/* enum */.k5(['controller', 'method']),
-    source: schemas/* enum */.k5(AUTHORIZATION_METADATA_SOURCES),
+    scope: schemas/* enum */.k5n(['controller', 'method']),
+    source: schemas/* enum */.k5n(AUTHORIZATION_METADATA_SOURCES),
     valueShape: authorizationValueShapeSchema,
-    enforcementState: schemas/* enum */.k5(AUTHORIZATION_ENFORCEMENT_STATES),
+    enforcementState: schemas/* enum */.k5n(AUTHORIZATION_ENFORCEMENT_STATES),
     guardKey: semanticKeySchema.nullable(),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const endpointSnapshotSchema = schemas/* object */.Ik({
+const endpointSnapshotSchema = schemas/* object */.Ikc({
     endpointId: stableIdSchema,
-    httpMethod: schemas/* enum */.k5(HTTP_METHODS),
-    path: schemas/* string */.Yj().startsWith('/'),
+    httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
+    path: schemas/* string */.YjP().startsWith('/'),
     routeSlotKey: semanticKeySchema,
     exactKey: semanticKeySchema.nullable(),
-    identityStatus: schemas/* enum */.k5(['resolved', 'ambiguous', 'unresolved']),
-    handlers: schemas/* array */.YO(handlerFactSchema),
-    directGuards: schemas/* object */.Ik({ availability: factAvailabilitySchema, guards: schemas/* array */.YO(guardFactSchema) })
+    identityStatus: schemas/* enum */.k5n(['resolved', 'ambiguous', 'unresolved']),
+    handlers: schemas/* array */.YOg(handlerFactSchema),
+    directGuards: schemas/* object */.Ikc({ availability: factAvailabilitySchema, guards: schemas/* array */.YOg(guardFactSchema) })
         .strict(),
-    effectiveGuards: schemas/* object */.Ik({ availability: factAvailabilitySchema, guards: schemas/* array */.YO(guardFactSchema) })
+    effectiveGuards: schemas/* object */.Ikc({ availability: factAvailabilitySchema, guards: schemas/* array */.YOg(guardFactSchema) })
         .strict(),
-    terminals: schemas/* object */.Ik({ availability: factAvailabilitySchema, values: schemas/* array */.YO(terminalFactSchema) })
+    terminals: schemas/* object */.Ikc({ availability: factAvailabilitySchema, values: schemas/* array */.YOg(terminalFactSchema) })
         .strict(),
-    authorization: schemas/* object */.Ik({
+    authorization: schemas/* object */.Ikc({
         availability: factAvailabilitySchema,
-        requirements: schemas/* array */.YO(authorizationFactSchema),
+        requirements: schemas/* array */.YOg(authorizationFactSchema),
     })
         .strict()
         .optional(),
-    resourceAccesses: schemas/* object */.Ik({
+    resourceAccesses: schemas/* object */.Ikc({
         availability: factAvailabilitySchema,
-        values: schemas/* array */.YO(resourceAccessFactSchema),
+        values: schemas/* array */.YOg(resourceAccessFactSchema),
     })
         .strict()
         .optional(),
 })
     .strict();
-const schemas_endpointChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(ENDPOINT_CHANGE_KINDS),
+const schemas_endpointChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(ENDPOINT_CHANGE_KINDS),
     routeSlotKey: semanticKeySchema,
-    reasons: schemas/* array */.YO(schemas/* enum */.k5(ENDPOINT_CHANGE_REASONS)).min(1),
+    reasons: schemas/* array */.YOg(schemas/* enum */.k5n(ENDPOINT_CHANGE_REASONS)).min(1),
     before: endpointSnapshotSchema.nullable(),
     after: endpointSnapshotSchema.nullable(),
 })
     .strict();
-const assertionSnapshotSchema = schemas/* object */.Ik({
+const assertionSnapshotSchema = schemas/* object */.Ikc({
     assertionId: stableIdSchema,
     key: semanticKeySchema,
     subjectKey: semanticKeySchema,
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES),
     objectKey: semanticKeySchema.nullable(),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const assertionStatusChangeSchema = schemas/* object */.Ik({
+const assertionStatusChangeSchema = schemas/* object */.Ikc({
     key: semanticKeySchema,
     before: assertionSnapshotSchema,
     after: assertionSnapshotSchema,
 })
     .strict();
-const diagnosticSnapshotSchema = schemas/* object */.Ik({
+const diagnosticSnapshotSchema = schemas/* object */.Ikc({
     diagnosticId: stableIdSchema,
     key: semanticKeySchema,
-    code: schemas/* enum */.k5(DIAGNOSTIC_CODES),
-    severity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES),
+    code: schemas/* enum */.k5n(DIAGNOSTIC_CODES),
+    severity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES),
     message: schemas_nonEmptyStringSchema,
     subjectKey: semanticKeySchema.nullable(),
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
-    evidenceKeys: schemas/* array */.YO(semanticKeySchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
+    evidenceKeys: schemas/* array */.YOg(semanticKeySchema),
 })
     .strict();
-const schemas_diagnosticChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(DIAGNOSTIC_CHANGE_KINDS),
+const schemas_diagnosticChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(DIAGNOSTIC_CHANGE_KINDS),
     key: semanticKeySchema,
-    reasons: schemas/* array */.YO(schemas/* enum */.k5(DIAGNOSTIC_CHANGE_REASONS)).min(1),
+    reasons: schemas/* array */.YOg(schemas/* enum */.k5n(DIAGNOSTIC_CHANGE_REASONS)).min(1),
     before: diagnosticSnapshotSchema.nullable(),
     after: diagnosticSnapshotSchema.nullable(),
 })
     .strict();
-const interactionSnapshotSchema = schemas/* object */.Ik({
+const interactionSnapshotSchema = schemas/* object */.Ikc({
     interactionId: stableIdSchema,
     key: semanticKeySchema,
-    kind: schemas/* enum */.k5(INTERACTION_KINDS),
+    kind: schemas/* enum */.k5n(INTERACTION_KINDS),
     sourceMethodKey: semanticKeySchema,
     targetKey: schemas_nonEmptyStringSchema,
     applicationKey: semanticKeySchema.nullable(),
-    activation: schemas/* enum */.k5(INTERACTION_ACTIVATION_STATES),
-    boundary: schemas/* enum */.k5(INTERACTION_BOUNDARY_STATES),
-    dispatchTiming: schemas/* enum */.k5(INTERACTION_DISPATCH_TIMINGS),
+    activation: schemas/* enum */.k5n(INTERACTION_ACTIVATION_STATES),
+    boundary: schemas/* enum */.k5n(INTERACTION_BOUNDARY_STATES),
+    dispatchTiming: schemas/* enum */.k5n(INTERACTION_DISPATCH_TIMINGS),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const interactionHandlerSnapshotSchema = schemas/* object */.Ik({
+const interactionHandlerSnapshotSchema = schemas/* object */.Ikc({
     handlerId: stableIdSchema,
     key: semanticKeySchema,
-    kind: schemas/* enum */.k5(['in_process_event', 'job_queue', 'microservice_message']),
+    kind: schemas/* enum */.k5n(['in_process_event', 'job_queue', 'microservice_message']),
     methodKey: semanticKeySchema,
     targetKey: schemas_nonEmptyStringSchema,
     applicationKey: semanticKeySchema.nullable(),
-    registrationState: schemas/* enum */.k5(HANDLER_REGISTRATION_STATES),
+    registrationState: schemas/* enum */.k5n(HANDLER_REGISTRATION_STATES),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const interactionChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(INTERACTION_CHANGE_KINDS),
+const interactionChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(INTERACTION_CHANGE_KINDS),
     key: semanticKeySchema,
-    reasons: schemas/* array */.YO(schemas/* enum */.k5(INTERACTION_CHANGE_REASONS)).min(1),
+    reasons: schemas/* array */.YOg(schemas/* enum */.k5n(INTERACTION_CHANGE_REASONS)).min(1),
     before: interactionSnapshotSchema.nullable(),
     after: interactionSnapshotSchema.nullable(),
 })
     .strict();
-const interactionHandlerChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(INTERACTION_CHANGE_KINDS),
+const interactionHandlerChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(INTERACTION_CHANGE_KINDS),
     key: semanticKeySchema,
-    reasons: schemas/* array */.YO(schemas/* enum */.k5(INTERACTION_HANDLER_CHANGE_REASONS)).min(1),
+    reasons: schemas/* array */.YOg(schemas/* enum */.k5n(INTERACTION_HANDLER_CHANGE_REASONS)).min(1),
     before: interactionHandlerSnapshotSchema.nullable(),
     after: interactionHandlerSnapshotSchema.nullable(),
 })
     .strict();
-const jobQueueDispatchSnapshotSchema = schemas/* object */.Ik({
+const jobQueueDispatchSnapshotSchema = schemas/* object */.Ikc({
     dispatchId: stableIdSchema,
     key: semanticKeySchema,
     handlerKey: semanticKeySchema,
-    state: schemas/* enum */.k5(JOB_QUEUE_HANDLER_DISPATCH_STATES),
+    state: schemas/* enum */.k5n(JOB_QUEUE_HANDLER_DISPATCH_STATES),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const jobQueueBranchSnapshotSchema = schemas/* object */.Ik({
+const jobQueueBranchSnapshotSchema = schemas/* object */.Ikc({
     branchId: stableIdSchema,
     key: semanticKeySchema,
     dispatchKey: semanticKeySchema,
     selector: jobQueueBranchSelectorSchema,
-    controlFlow: schemas/* enum */.k5(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
+    controlFlow: schemas/* enum */.k5n(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const jobQueueBranchEffectSnapshotSchema = schemas/* object */.Ik({
+const jobQueueBranchEffectSnapshotSchema = schemas/* object */.Ikc({
     effectId: stableIdSchema,
     key: semanticKeySchema,
     branchKey: semanticKeySchema,
-    kind: schemas/* enum */.k5(JOB_QUEUE_BRANCH_EFFECT_KINDS),
+    kind: schemas/* enum */.k5n(JOB_QUEUE_BRANCH_EFFECT_KINDS),
     targetKey: semanticKeySchema,
     sourceAssertionKey: semanticKeySchema,
-    status: schemas/* enum */.k5(['resolved', 'ambiguous']),
+    status: schemas/* enum */.k5n(['resolved', 'ambiguous']),
     ruleId: schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
 function jobQueueFactChangeSchema(snapshot) {
-    return schemas/* object */.Ik({
-        change: schemas/* enum */.k5(INTERACTION_CHANGE_KINDS),
+    return schemas/* object */.Ikc({
+        change: schemas/* enum */.k5n(INTERACTION_CHANGE_KINDS),
         key: semanticKeySchema,
-        reasons: schemas/* array */.YO(schemas/* enum */.k5(JOB_QUEUE_BRANCH_FACT_CHANGE_REASONS)).min(1),
+        reasons: schemas/* array */.YOg(schemas/* enum */.k5n(JOB_QUEUE_BRANCH_FACT_CHANGE_REASONS)).min(1),
         before: snapshot.nullable(),
         after: snapshot.nullable(),
     })
@@ -19045,16 +19045,16 @@ function jobQueueFactChangeSchema(snapshot) {
 const jobQueueDispatchChangeSchema = jobQueueFactChangeSchema(jobQueueDispatchSnapshotSchema);
 const jobQueueBranchChangeSchema = jobQueueFactChangeSchema(jobQueueBranchSnapshotSchema);
 const jobQueueBranchEffectChangeSchema = jobQueueFactChangeSchema(jobQueueBranchEffectSnapshotSchema);
-const ambiguitySchema = schemas/* object */.Ik({
-    kind: schemas/* enum */.k5(DIFF_AMBIGUITY_KINDS),
-    side: schemas/* enum */.k5(DIFF_AMBIGUITY_SIDES),
+const ambiguitySchema = schemas/* object */.Ikc({
+    kind: schemas/* enum */.k5n(DIFF_AMBIGUITY_KINDS),
+    side: schemas/* enum */.k5n(DIFF_AMBIGUITY_SIDES),
     recordKind: schemas_nonEmptyStringSchema,
     key: semanticKeySchema,
-    beforeCandidateIds: schemas/* array */.YO(stableIdSchema),
-    afterCandidateIds: schemas/* array */.YO(stableIdSchema),
+    beforeCandidateIds: schemas/* array */.YOg(stableIdSchema),
+    afterCandidateIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const summarySchema = schemas/* object */.Ik({
+const summarySchema = schemas/* object */.Ikc({
     endpointsAdded: schemas_nonNegativeIntegerSchema,
     endpointsRemoved: schemas_nonNegativeIntegerSchema,
     endpointsModified: schemas_nonNegativeIntegerSchema,
@@ -19080,8 +19080,8 @@ const summarySchema = schemas/* object */.Ik({
     jobQueueBranchEffectsModified: schemas_nonNegativeIntegerSchema.optional(),
 })
     .strict();
-const diffDocumentSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* enum */.k5([
+const diffDocumentSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* enum */.k5n([
         DIFF_SCHEMA_VERSION,
         DIFF_SCHEMA_V2_VERSION,
         DIFF_SCHEMA_V3_VERSION,
@@ -19091,15 +19091,15 @@ const diffDocumentSchema = schemas/* object */.Ik({
     before: diffInputSnapshotSchema,
     after: diffInputSnapshotSchema,
     summary: summarySchema,
-    endpointChanges: schemas/* array */.YO(schemas_endpointChangeSchema),
-    assertionStatusChanges: schemas/* array */.YO(assertionStatusChangeSchema),
-    diagnosticChanges: schemas/* array */.YO(schemas_diagnosticChangeSchema),
-    interactionChanges: schemas/* array */.YO(interactionChangeSchema).optional(),
-    interactionHandlerChanges: schemas/* array */.YO(interactionHandlerChangeSchema).optional(),
-    jobQueueDispatchChanges: schemas/* array */.YO(jobQueueDispatchChangeSchema).optional(),
-    jobQueueBranchChanges: schemas/* array */.YO(jobQueueBranchChangeSchema).optional(),
-    jobQueueBranchEffectChanges: schemas/* array */.YO(jobQueueBranchEffectChangeSchema).optional(),
-    ambiguities: schemas/* array */.YO(ambiguitySchema),
+    endpointChanges: schemas/* array */.YOg(schemas_endpointChangeSchema),
+    assertionStatusChanges: schemas/* array */.YOg(assertionStatusChangeSchema),
+    diagnosticChanges: schemas/* array */.YOg(schemas_diagnosticChangeSchema),
+    interactionChanges: schemas/* array */.YOg(interactionChangeSchema).optional(),
+    interactionHandlerChanges: schemas/* array */.YOg(interactionHandlerChangeSchema).optional(),
+    jobQueueDispatchChanges: schemas/* array */.YOg(jobQueueDispatchChangeSchema).optional(),
+    jobQueueBranchChanges: schemas/* array */.YOg(jobQueueBranchChangeSchema).optional(),
+    jobQueueBranchEffectChanges: schemas/* array */.YOg(jobQueueBranchEffectChangeSchema).optional(),
+    ambiguities: schemas/* array */.YOg(ambiguitySchema),
 })
     .strict()
     .superRefine((document, context) => {
@@ -19463,76 +19463,76 @@ function assertValidDiffDocument(input) {
 
 
 
-const impact_schemas_nonEmptyStringSchema = schemas/* string */.Yj().min(1);
-const impact_schemas_nonNegativeIntegerSchema = schemas/* number */.ai().int().nonnegative();
-const sourceSnapshotSchema = schemas/* object */.Ik({
+const impact_schemas_nonEmptyStringSchema = schemas/* string */.YjP().min(1);
+const impact_schemas_nonNegativeIntegerSchema = schemas/* number */.aig().int().nonnegative();
+const sourceSnapshotSchema = schemas/* object */.Ikc({
     sourceFileId: stableIdSchema,
     path: repositoryRelativePathSchema,
     contentHash: contentHashSchema,
 })
     .strict();
-const sourceChangeSchema = schemas/* object */.Ik({
-    change: schemas/* enum */.k5(SOURCE_CHANGE_KINDS),
+const sourceChangeSchema = schemas/* object */.Ikc({
+    change: schemas/* enum */.k5n(SOURCE_CHANGE_KINDS),
     path: repositoryRelativePathSchema,
     before: sourceSnapshotSchema.nullable(),
     after: sourceSnapshotSchema.nullable(),
 })
     .strict();
-const subjectSchema = schemas/* object */.Ik({
-    kind: schemas/* enum */.k5(SEMANTIC_KEY_KINDS),
+const subjectSchema = schemas/* object */.Ikc({
+    kind: schemas/* enum */.k5n(SEMANTIC_KEY_KINDS),
     key: semanticKeySchema,
     displayName: impact_schemas_nonEmptyStringSchema,
     sourcePath: repositoryRelativePathSchema.nullable(),
 })
     .strict();
-const pathStepSchema = schemas/* object */.Ik({
+const pathStepSchema = schemas/* object */.Ikc({
     assertionId: stableIdSchema,
     fromId: stableIdSchema,
     fromKey: semanticKeySchema,
-    predicate: schemas/* enum */.k5(ASSERTION_PREDICATES),
+    predicate: schemas/* enum */.k5n(ASSERTION_PREDICATES),
     toId: stableIdSchema.nullable(),
     toKey: semanticKeySchema.nullable(),
-    status: schemas/* enum */.k5(ASSERTION_STATUSES),
+    status: schemas/* enum */.k5n(ASSERTION_STATUSES),
     ruleId: impact_schemas_nonEmptyStringSchema,
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const pathSchema = schemas/* object */.Ik({
-    side: schemas/* enum */.k5(IMPACT_GRAPH_SIDES),
+const pathSchema = schemas/* object */.Ikc({
+    side: schemas/* enum */.k5n(IMPACT_GRAPH_SIDES),
     endpointId: stableIdSchema,
     targetKey: semanticKeySchema,
-    steps: schemas/* array */.YO(pathStepSchema),
+    steps: schemas/* array */.YOg(pathStepSchema),
 })
     .strict();
-const reasonSchema = schemas/* object */.Ik({
-    category: schemas/* enum */.k5(IMPACT_CATEGORIES),
-    reasonCode: schemas/* enum */.k5(IMPACT_REASON_CODES),
+const reasonSchema = schemas/* object */.Ikc({
+    category: schemas/* enum */.k5n(IMPACT_CATEGORIES),
+    reasonCode: schemas/* enum */.k5n(IMPACT_REASON_CODES),
     subject: subjectSchema,
     sourceChangePath: repositoryRelativePathSchema.nullable(),
-    beforeEvidenceIds: schemas/* array */.YO(stableIdSchema),
-    afterEvidenceIds: schemas/* array */.YO(stableIdSchema),
-    paths: schemas/* array */.YO(pathSchema).min(1),
+    beforeEvidenceIds: schemas/* array */.YOg(stableIdSchema),
+    afterEvidenceIds: schemas/* array */.YOg(stableIdSchema),
+    paths: schemas/* array */.YOg(pathSchema).min(1),
 })
     .strict();
-const schemas_impactedEndpointSchema = schemas/* object */.Ik({
+const schemas_impactedEndpointSchema = schemas/* object */.Ikc({
     routeSlotKey: semanticKeySchema,
-    httpMethod: schemas/* enum */.k5(HTTP_METHODS),
-    path: schemas/* string */.Yj().startsWith('/'),
-    beforeEndpointIds: schemas/* array */.YO(stableIdSchema),
-    afterEndpointIds: schemas/* array */.YO(stableIdSchema),
-    direct: schemas/* boolean */.zM(),
-    reasons: schemas/* array */.YO(reasonSchema).min(1),
+    httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
+    path: schemas/* string */.YjP().startsWith('/'),
+    beforeEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    afterEndpointIds: schemas/* array */.YOg(stableIdSchema),
+    direct: schemas/* boolean */.zMY(),
+    reasons: schemas/* array */.YOg(reasonSchema).min(1),
 })
     .strict();
-const unreachableSchema = schemas/* object */.Ik({
+const unreachableSchema = schemas/* object */.Ikc({
     path: repositoryRelativePathSchema,
-    change: schemas/* enum */.k5(SOURCE_CHANGE_KINDS),
-    beforeSubjectKeys: schemas/* array */.YO(semanticKeySchema),
-    afterSubjectKeys: schemas/* array */.YO(semanticKeySchema),
-    reasonCodes: schemas/* array */.YO(schemas/* enum */.k5(UNREACHABLE_REASON_CODES)).min(1),
+    change: schemas/* enum */.k5n(SOURCE_CHANGE_KINDS),
+    beforeSubjectKeys: schemas/* array */.YOg(semanticKeySchema),
+    afterSubjectKeys: schemas/* array */.YOg(semanticKeySchema),
+    reasonCodes: schemas/* array */.YOg(schemas/* enum */.k5n(UNREACHABLE_REASON_CODES)).min(1),
 })
     .strict();
-const categoryCountsSchema = schemas/* object */.Ik({
+const categoryCountsSchema = schemas/* object */.Ikc({
     direct_endpoint_change: impact_schemas_nonNegativeIntegerSchema,
     reachable_method_file_change: impact_schemas_nonNegativeIntegerSchema,
     entity_declaration_file_change: impact_schemas_nonNegativeIntegerSchema,
@@ -19541,11 +19541,11 @@ const categoryCountsSchema = schemas/* object */.Ik({
     unknown_due_to_incomplete_trace: impact_schemas_nonNegativeIntegerSchema,
 })
     .strict();
-const impactDocumentSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* enum */.k5([IMPACT_SCHEMA_VERSION, IMPACT_SCHEMA_V2_VERSION]),
+const impactDocumentSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* enum */.k5n([IMPACT_SCHEMA_VERSION, IMPACT_SCHEMA_V2_VERSION]),
     before: diffInputSnapshotSchema,
     after: diffInputSnapshotSchema,
-    summary: schemas/* object */.Ik({
+    summary: schemas/* object */.Ikc({
         sourceFilesAdded: impact_schemas_nonNegativeIntegerSchema,
         sourceFilesRemoved: impact_schemas_nonNegativeIntegerSchema,
         sourceFilesModified: impact_schemas_nonNegativeIntegerSchema,
@@ -19556,9 +19556,9 @@ const impactDocumentSchema = schemas/* object */.Ik({
         reasonsByCategory: categoryCountsSchema,
     })
         .strict(),
-    sourceChanges: schemas/* array */.YO(sourceChangeSchema),
-    impactedEndpoints: schemas/* array */.YO(schemas_impactedEndpointSchema),
-    unreachableSourceChanges: schemas/* array */.YO(unreachableSchema),
+    sourceChanges: schemas/* array */.YOg(sourceChangeSchema),
+    impactedEndpoints: schemas/* array */.YOg(schemas_impactedEndpointSchema),
+    unreachableSourceChanges: schemas/* array */.YOg(unreachableSchema),
 })
     .strict()
     .superRefine((document, context) => {
@@ -19790,41 +19790,41 @@ function assertValidImpactDocument(input) {
 
 
 
-const policy_schemas_nonEmptyStringSchema = schemas/* string */.Yj().min(1);
-const policy_schemas_nonNegativeIntegerSchema = schemas/* number */.ai().int().nonnegative();
-const inputReferenceSchema = schemas/* object */.Ik({
+const policy_schemas_nonEmptyStringSchema = schemas/* string */.YjP().min(1);
+const policy_schemas_nonNegativeIntegerSchema = schemas/* number */.aig().int().nonnegative();
+const inputReferenceSchema = schemas/* object */.Ikc({
     analysisId: stableIdSchema,
     analysisSchemaVersion: policy_schemas_nonEmptyStringSchema,
-    resultState: schemas/* enum */.k5(['completed', 'completed_with_gaps']),
+    resultState: schemas/* enum */.k5n(['completed', 'completed_with_gaps']),
 })
     .strict();
-const schemas_policyResultSchema = schemas/* object */.Ik({
-    ruleId: schemas/* enum */.k5(POLICY_RULE_IDS),
-    ruleVersion: schemas/* literal */.eu('1.0.0'),
-    severity: schemas/* enum */.k5(POLICY_SEVERITIES),
-    outcome: schemas/* enum */.k5(POLICY_OUTCOMES),
-    blocking: schemas/* boolean */.zM(),
-    reasonCode: schemas/* enum */.k5(POLICY_REASON_CODES),
+const schemas_policyResultSchema = schemas/* object */.Ikc({
+    ruleId: schemas/* enum */.k5n(POLICY_RULE_IDS),
+    ruleVersion: schemas/* literal */.euz('1.0.0'),
+    severity: schemas/* enum */.k5n(POLICY_SEVERITIES),
+    outcome: schemas/* enum */.k5n(POLICY_OUTCOMES),
+    blocking: schemas/* boolean */.zMY(),
+    reasonCode: schemas/* enum */.k5n(POLICY_REASON_CODES),
     message: policy_schemas_nonEmptyStringSchema,
-    subject: schemas/* object */.Ik({
+    subject: schemas/* object */.Ikc({
         semanticKey: semanticKeySchema,
         displayName: policy_schemas_nonEmptyStringSchema,
-        canonicalIds: schemas/* array */.YO(stableIdSchema).min(1),
+        canonicalIds: schemas/* array */.YOg(stableIdSchema).min(1),
     })
         .strict(),
-    evidenceIds: schemas/* array */.YO(stableIdSchema),
+    evidenceIds: schemas/* array */.YOg(stableIdSchema),
 })
     .strict();
-const policyResultsDocumentSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(POLICY_RESULTS_SCHEMA_VERSION),
+const policyResultsDocumentSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(POLICY_RESULTS_SCHEMA_VERSION),
     analysis: inputReferenceSchema,
     baseline: inputReferenceSchema.nullable(),
-    configuration: schemas/* object */.Ik({
-        version: schemas/* literal */.eu(model_POLICY_CONFIGURATION_VERSION),
-        rules: schemas/* array */.YO(normalizedPolicyRuleConfigurationSchema).min(1),
+    configuration: schemas/* object */.Ikc({
+        version: schemas/* literal */.euz(model_POLICY_CONFIGURATION_VERSION),
+        rules: schemas/* array */.YOg(normalizedPolicyRuleConfigurationSchema).min(1),
     })
         .strict(),
-    summary: schemas/* object */.Ik({
+    summary: schemas/* object */.Ikc({
         passed: policy_schemas_nonNegativeIntegerSchema,
         failed: policy_schemas_nonNegativeIntegerSchema,
         unknown: policy_schemas_nonNegativeIntegerSchema,
@@ -19834,7 +19834,7 @@ const policyResultsDocumentSchema = schemas/* object */.Ik({
         blocking: policy_schemas_nonNegativeIntegerSchema,
     })
         .strict(),
-    results: schemas/* array */.YO(schemas_policyResultSchema).min(1),
+    results: schemas/* array */.YOg(schemas_policyResultSchema).min(1),
 })
     .strict();
 
@@ -20826,35 +20826,35 @@ const CI_PACKAGE_MANAGERS = ['pnpm', 'npm'];
 
 
 
-const recipe_schemas_nonEmptyString = schemas/* string */.Yj().min(1);
-const positiveInteger = schemas/* number */.ai().int().positive();
-const exactVersion = schemas/* string */.Yj()
+const recipe_schemas_nonEmptyString = schemas/* string */.YjP().min(1);
+const positiveInteger = schemas/* number */.aig().int().positive();
+const exactVersion = schemas/* string */.YjP()
     .regex(/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u, 'Expected an exact package-manager version, not a range or tag.');
-const toolSchema = schemas/* object */.Ik({ name: recipe_schemas_nonEmptyString, version: recipe_schemas_nonEmptyString, typescriptVersion: recipe_schemas_nonEmptyString })
+const toolSchema = schemas/* object */.Ikc({ name: recipe_schemas_nonEmptyString, version: recipe_schemas_nonEmptyString, typescriptVersion: recipe_schemas_nonEmptyString })
     .strict();
-const recipe_schemas_analysisProvenanceSchema = schemas/* object */.Ik({
+const recipe_schemas_analysisProvenanceSchema = schemas/* object */.Ikc({
     analysisId: stableIdSchema,
     schemaVersion: recipe_schemas_nonEmptyString,
-    resultState: schemas/* enum */.k5(['completed', 'completed_with_gaps']),
+    resultState: schemas/* enum */.k5n(['completed', 'completed_with_gaps']),
     repositoryRevision: recipe_schemas_nonEmptyString.nullable(),
     tool: toolSchema,
     configurationFingerprint: contentHashSchema,
     artifactFingerprint: contentHashSchema,
-    sourceFileCount: schemas/* number */.ai().int().nonnegative(),
+    sourceFileCount: schemas/* number */.aig().int().nonnegative(),
 })
     .strict();
-const ciDependencyInstallPlanSchema = schemas/* object */.Ik({
-    packageManager: schemas/* enum */.k5(CI_PACKAGE_MANAGERS),
+const ciDependencyInstallPlanSchema = schemas/* object */.Ikc({
+    packageManager: schemas/* enum */.k5n(CI_PACKAGE_MANAGERS),
     packageManagerVersion: exactVersion,
     lockfilePath: repositoryRelativePathSchema,
     lockfileFingerprint: contentHashSchema,
-    command: schemas/* object */.Ik({
-        executable: schemas/* enum */.k5(CI_PACKAGE_MANAGERS),
-        arguments: schemas/* array */.YO(recipe_schemas_nonEmptyString),
+    command: schemas/* object */.Ikc({
+        executable: schemas/* enum */.k5n(CI_PACKAGE_MANAGERS),
+        arguments: schemas/* array */.YOg(recipe_schemas_nonEmptyString),
     })
         .strict(),
-    lifecycleScripts: schemas/* literal */.eu('disabled'),
-    lockfileMode: schemas/* literal */.eu('immutable'),
+    lifecycleScripts: schemas/* literal */.euz('disabled'),
+    lockfileMode: schemas/* literal */.euz('immutable'),
 })
     .strict()
     .superRefine((plan, context) => {
@@ -20879,16 +20879,16 @@ const ciDependencyInstallPlanSchema = schemas/* object */.Ik({
         });
     }
 });
-const ciTopologyProvenanceSchema = schemas/* discriminatedUnion */.gM('state', [
-    schemas/* object */.Ik({ state: schemas/* literal */.eu('not_applicable'), fingerprint: schemas/* null */.ch() }).strict(),
-    schemas/* object */.Ik({ state: schemas/* literal */.eu('supplied'), fingerprint: contentHashSchema }).strict(),
+const ciTopologyProvenanceSchema = schemas/* discriminatedUnion */.gMt('state', [
+    schemas/* object */.Ikc({ state: schemas/* literal */.euz('not_applicable'), fingerprint: schemas/* null */.chJ() }).strict(),
+    schemas/* object */.Ikc({ state: schemas/* literal */.euz('supplied'), fingerprint: contentHashSchema }).strict(),
 ]);
-const nodePolicySchema = schemas/* object */.Ik({
+const nodePolicySchema = schemas/* object */.Ikc({
     declaredRange: recipe_schemas_nonEmptyString,
-    minimum: schemas/* object */.Ik({
+    minimum: schemas/* object */.Ikc({
         major: positiveInteger,
-        minor: schemas/* number */.ai().int().nonnegative(),
-        patch: schemas/* number */.ai().int().nonnegative(),
+        minor: schemas/* number */.aig().int().nonnegative(),
+        patch: schemas/* number */.aig().int().nonnegative(),
     })
         .strict(),
     maximumMajorExclusive: positiveInteger,
@@ -20904,53 +20904,53 @@ const nodePolicySchema = schemas/* object */.Ik({
     path: ['declaredRange'],
     message: 'Declared Node range must exactly describe the structured minimum and maximum.',
 });
-const isolatedAcquisitionSchema = schemas/* object */.Ik({
-    kind: schemas/* literal */.eu('isolated_scan'),
+const isolatedAcquisitionSchema = schemas/* object */.Ikc({
+    kind: schemas/* literal */.euz('isolated_scan'),
     workspaceIsolationKey: recipe_schemas_nonEmptyString.max(256),
     dependencies: ciDependencyInstallPlanSchema,
 })
     .strict();
-const trustedArtifactAcquisitionSchema = schemas/* object */.Ik({
-    kind: schemas/* literal */.eu('trusted_artifact'),
-    workspaceIsolationKey: schemas/* null */.ch(),
+const trustedArtifactAcquisitionSchema = schemas/* object */.Ikc({
+    kind: schemas/* literal */.euz('trusted_artifact'),
+    workspaceIsolationKey: schemas/* null */.chJ(),
     dependencies: ciDependencyInstallPlanSchema,
 })
     .strict();
-const ciScanRecipeManifestSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(CI_SCAN_RECIPE_SCHEMA_VERSION),
+const ciScanRecipeManifestSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(CI_SCAN_RECIPE_SCHEMA_VERSION),
     recipeId: stableIdSchema,
     evaluationId: stableIdSchema,
-    engine: schemas/* object */.Ik({
+    engine: schemas/* object */.Ikc({
         name: recipe_schemas_nonEmptyString,
         version: recipe_schemas_nonEmptyString,
         distributionFingerprint: contentHashSchema,
         node: nodePolicySchema,
     })
         .strict(),
-    projectConfiguration: schemas/* object */.Ik({
+    projectConfiguration: schemas/* object */.Ikc({
         path: repositoryRelativePathSchema,
         contentFingerprint: contentHashSchema,
         effectiveAnalysisFingerprint: contentHashSchema,
     })
         .strict(),
     topology: ciTopologyProvenanceSchema,
-    baseline: schemas/* object */.Ik({
+    baseline: schemas/* object */.Ikc({
         analysis: recipe_schemas_analysisProvenanceSchema,
-        acquisition: schemas/* union */.KC([isolatedAcquisitionSchema, trustedArtifactAcquisitionSchema]),
+        acquisition: schemas/* union */.KCZ([isolatedAcquisitionSchema, trustedArtifactAcquisitionSchema]),
     })
         .strict(),
-    candidate: schemas/* object */.Ik({ analysis: recipe_schemas_analysisProvenanceSchema, acquisition: isolatedAcquisitionSchema })
+    candidate: schemas/* object */.Ikc({ analysis: recipe_schemas_analysisProvenanceSchema, acquisition: isolatedAcquisitionSchema })
         .strict(),
-    baselineCache: schemas/* object */.Ik({
+    baselineCache: schemas/* object */.Ikc({
         key: contentHashSchema,
-        policy: schemas/* literal */.eu('trusted_writer_candidate_read_only'),
+        policy: schemas/* literal */.euz('trusted_writer_candidate_read_only'),
     })
         .strict(),
-    trust: schemas/* object */.Ik({
-        baseline: schemas/* literal */.eu('trusted'),
-        candidate: schemas/* literal */.eu('untrusted'),
-        forkSecrets: schemas/* literal */.eu('none'),
-        candidateTokenPermission: schemas/* literal */.eu('read_only'),
+    trust: schemas/* object */.Ikc({
+        baseline: schemas/* literal */.euz('trusted'),
+        candidate: schemas/* literal */.euz('untrusted'),
+        forkSecrets: schemas/* literal */.euz('none'),
+        candidateTokenPermission: schemas/* literal */.euz('read_only'),
     })
         .strict(),
 })
@@ -23366,10 +23366,10 @@ function compareAnalysisDocuments(beforeAnalysis, afterAnalysis) {
     });
 }
 
-// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.1.5/node_modules/zod/v4/classic/errors.js
-var errors = __webpack_require__(695);
-// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.1.5/node_modules/zod/v4/core/errors.js
-var core_errors = __webpack_require__(658);
+// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/classic/errors.js
+var errors = __webpack_require__(511);
+// EXTERNAL MODULE: ./node_modules/.pnpm/zod@4.6.6/node_modules/zod/v4/core/errors.js
+var core_errors = __webpack_require__(642);
 ;// CONCATENATED MODULE: ./src/config/project-config-schema.ts
 
 
@@ -23379,12 +23379,12 @@ var core_errors = __webpack_require__(658);
 const PROJECT_CONFIGURATION_V2_VERSION = 2;
 const PROJECT_CONFIGURATION_V3_VERSION = 3;
 const PROJECT_CONFIGURATION_VERSION = 4;
-const portablePathSchema = schemas/* string */.Yj()
+const portablePathSchema = schemas/* string */.YjP()
     .refine((value) => value.trim().length > 0 && !value.includes('\0'), 'Expected a non-empty path without null bytes.')
     .meta({ minLength: 1, pattern: '^(?=.*\\S)[^\\u0000]+$' });
-const analysisSettingsV2Schema = schemas/* object */.Ik({
-    maxCallDepth: schemas/* number */.ai().int().min(1).max(3).optional(),
-    rawSqlDialect: schemas/* enum */.k5(RAW_SQL_DIALECTS).optional(),
+const analysisSettingsV2Schema = schemas/* object */.Ikc({
+    maxCallDepth: schemas/* number */.aig().int().min(1).max(3).optional(),
+    rawSqlDialect: schemas/* enum */.k5n(RAW_SQL_DIALECTS).optional(),
 })
     .strict();
 const analysisSettingsV3Schema = analysisSettingsV2Schema.extend({
@@ -23393,42 +23393,42 @@ const analysisSettingsV3Schema = analysisSettingsV2Schema.extend({
 const analysisSettingsV4Schema = analysisSettingsV3Schema.extend({
     authorization: authorizationAnalysisConfigurationSchema.partial().optional(),
 });
-const outputSettingsSchema = schemas/* object */.Ik({ directory: portablePathSchema }).strict();
-const graphReportSettingsSchema = schemas/* object */.Ik({
-    enabled: schemas/* boolean */.zM(),
-    maxNodesPerEndpoint: schemas/* number */.ai()
+const outputSettingsSchema = schemas/* object */.Ikc({ directory: portablePathSchema }).strict();
+const graphReportSettingsSchema = schemas/* object */.Ikc({
+    enabled: schemas/* boolean */.zMY(),
+    maxNodesPerEndpoint: schemas/* number */.aig()
         .int()
         .min(model_MIN_GRAPH_DISPLAY_LIMIT)
         .max(model_MAX_GRAPH_NODE_LIMIT)
         .optional(),
-    maxEdgesPerEndpoint: schemas/* number */.ai()
+    maxEdgesPerEndpoint: schemas/* number */.aig()
         .int()
         .min(model_MIN_GRAPH_DISPLAY_LIMIT)
         .max(model_MAX_GRAPH_EDGE_LIMIT)
         .optional(),
 })
     .strict();
-const enabledReportSettingsSchema = schemas/* object */.Ik({ enabled: schemas/* boolean */.zM() }).strict();
-const openApiReportSettingsSchema = schemas/* discriminatedUnion */.gM('enabled', [
-    schemas/* object */.Ik({ enabled: schemas/* literal */.eu(false) }).strict(),
-    schemas/* object */.Ik({
-        enabled: schemas/* literal */.eu(true),
+const enabledReportSettingsSchema = schemas/* object */.Ikc({ enabled: schemas/* boolean */.zMY() }).strict();
+const openApiReportSettingsSchema = schemas/* discriminatedUnion */.gMt('enabled', [
+    schemas/* object */.Ikc({ enabled: schemas/* literal */.euz(false) }).strict(),
+    schemas/* object */.Ikc({
+        enabled: schemas/* literal */.euz(true),
         document: portablePathSchema,
-        pathPrefix: schemas/* string */.Yj().optional(),
-        includeEvidence: schemas/* boolean */.zM().optional(),
+        pathPrefix: schemas/* string */.YjP().optional(),
+        includeEvidence: schemas/* boolean */.zMY().optional(),
     })
         .strict(),
 ]);
-const reportSettingsSchema = schemas/* object */.Ik({
+const reportSettingsSchema = schemas/* object */.Ikc({
     policy: enabledReportSettingsSchema.optional(),
     graph: graphReportSettingsSchema.optional(),
     controls: enabledReportSettingsSchema.optional(),
     openapi: openApiReportSettingsSchema.optional(),
 })
     .strict();
-const projectConfigurationV2Schema = schemas/* object */.Ik({
-    $schema: schemas/* string */.Yj().min(1).optional(),
-    version: schemas/* literal */.eu(PROJECT_CONFIGURATION_V2_VERSION),
+const projectConfigurationV2Schema = schemas/* object */.Ikc({
+    $schema: schemas/* string */.YjP().min(1).optional(),
+    version: schemas/* literal */.euz(PROJECT_CONFIGURATION_V2_VERSION),
     analysis: analysisSettingsV2Schema.optional(),
     output: outputSettingsSchema.optional(),
     rules: policyRuleSettingsSchema.optional(),
@@ -23444,9 +23444,9 @@ const projectConfigurationV2Schema = schemas/* object */.Ik({
         });
     }
 });
-const projectConfigurationV3Schema = schemas/* object */.Ik({
-    $schema: schemas/* string */.Yj().min(1).optional(),
-    version: schemas/* literal */.eu(PROJECT_CONFIGURATION_V3_VERSION),
+const projectConfigurationV3Schema = schemas/* object */.Ikc({
+    $schema: schemas/* string */.YjP().min(1).optional(),
+    version: schemas/* literal */.euz(PROJECT_CONFIGURATION_V3_VERSION),
     analysis: analysisSettingsV3Schema.optional(),
     output: outputSettingsSchema.optional(),
     rules: policyRuleSettingsSchema.optional(),
@@ -23462,9 +23462,9 @@ const projectConfigurationV3Schema = schemas/* object */.Ik({
         });
     }
 });
-const projectConfigurationV4Schema = schemas/* object */.Ik({
-    $schema: schemas/* string */.Yj().min(1).optional(),
-    version: schemas/* literal */.eu(PROJECT_CONFIGURATION_VERSION),
+const projectConfigurationV4Schema = schemas/* object */.Ikc({
+    $schema: schemas/* string */.YjP().min(1).optional(),
+    version: schemas/* literal */.euz(PROJECT_CONFIGURATION_VERSION),
     analysis: analysisSettingsV4Schema.optional(),
     output: outputSettingsSchema.optional(),
     rules: policyRuleSettingsSchema.optional(),
@@ -23480,7 +23480,7 @@ const projectConfigurationV4Schema = schemas/* object */.Ik({
         });
     }
 });
-const projectConfigurationFileSchema = schemas/* union */.KC([
+const projectConfigurationFileSchema = schemas/* union */.KCZ([
     policyConfigurationSchema,
     projectConfigurationV2Schema,
     projectConfigurationV3Schema,
@@ -24923,18 +24923,18 @@ const MUTATION_CLASSIFICATIONS = ['write', 'non_write', 'unknown'];
 
 
 
-const nonEmpty = schemas/* string */.Yj().min(1);
-const nonNegativeInteger = schemas/* number */.ai().int().nonnegative();
-const schemas_positiveInteger = schemas/* number */.ai().int().positive();
-const jobQueueDispatchSchema = schemas/* object */.Ik({
-    state: schemas/* enum */.k5(JOB_QUEUE_HANDLER_DISPATCH_STATES),
-    branches: schemas/* array */.YO(schemas/* object */.Ik({
+const nonEmpty = schemas/* string */.YjP().min(1);
+const nonNegativeInteger = schemas/* number */.aig().int().nonnegative();
+const schemas_positiveInteger = schemas/* number */.aig().int().positive();
+const jobQueueDispatchSchema = schemas/* object */.Ikc({
+    state: schemas/* enum */.k5n(JOB_QUEUE_HANDLER_DISPATCH_STATES),
+    branches: schemas/* array */.YOg(schemas/* object */.Ikc({
         branchId: nonEmpty,
         selector: jobQueueBranchSelectorSchema,
-        controlFlow: schemas/* enum */.k5(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
-        effects: schemas/* array */.YO(schemas/* object */.Ik({
+        controlFlow: schemas/* enum */.k5n(JOB_QUEUE_BRANCH_CONTROL_FLOWS),
+        effects: schemas/* array */.YOg(schemas/* object */.Ikc({
             effectId: nonEmpty,
-            kind: schemas/* enum */.k5(JOB_QUEUE_BRANCH_EFFECT_KINDS),
+            kind: schemas/* enum */.k5n(JOB_QUEUE_BRANCH_EFFECT_KINDS),
             targetId: nonEmpty,
         })
             .strict()),
@@ -24942,105 +24942,105 @@ const jobQueueDispatchSchema = schemas/* object */.Ik({
         .strict()),
 })
     .strict();
-const nodeSchema = schemas/* object */.Ik({
+const nodeSchema = schemas/* object */.Ikc({
     id: nonEmpty,
     label: nonEmpty,
-    kind: schemas/* enum */.k5(GRAPH_NODE_KINDS),
-    uncertainty: schemas/* enum */.k5(GRAPH_UNCERTAINTY_STATES),
-    impact: schemas/* enum */.k5(GRAPH_IMPACT_STATES),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    kind: schemas/* enum */.k5n(GRAPH_NODE_KINDS),
+    uncertainty: schemas/* enum */.k5n(GRAPH_UNCERTAINTY_STATES),
+    impact: schemas/* enum */.k5n(GRAPH_IMPACT_STATES),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
     parentId: nonEmpty.nullable().optional(),
-    architectureMetrics: schemas/* array */.YO(schemas/* object */.Ik({
-        metric: schemas/* enum */.k5(ARCHITECTURE_METRIC_KINDS),
+    architectureMetrics: schemas/* array */.YOg(schemas/* object */.Ikc({
+        metric: schemas/* enum */.k5n(ARCHITECTURE_METRIC_KINDS),
         value: nonNegativeInteger,
-        heat: schemas/* enum */.k5(ARCHITECTURE_HEAT_BANDS),
+        heat: schemas/* enum */.k5n(ARCHITECTURE_HEAT_BANDS),
     })
         .strict())
         .optional(),
-    architectureReachability: schemas/* enum */.k5(ARCHITECTURE_REACHABILITY_STATES).optional(),
-    moduleOwnership: schemas/* object */.Ik({
-        state: schemas/* enum */.k5(MODULE_OWNERSHIP_STATES),
-        moduleIds: schemas/* array */.YO(nonEmpty),
+    architectureReachability: schemas/* enum */.k5n(ARCHITECTURE_REACHABILITY_STATES).optional(),
+    moduleOwnership: schemas/* object */.Ikc({
+        state: schemas/* enum */.k5n(MODULE_OWNERSHIP_STATES),
+        moduleIds: schemas/* array */.YOg(nonEmpty),
     })
         .strict()
         .optional(),
 })
     .strict();
-const edgeSchema = schemas/* object */.Ik({
+const edgeSchema = schemas/* object */.Ikc({
     id: nonEmpty,
     source: nonEmpty,
     target: nonEmpty,
     label: nonEmpty,
-    kind: schemas/* enum */.k5(GRAPH_EDGE_KINDS),
+    kind: schemas/* enum */.k5n(GRAPH_EDGE_KINDS),
     relation: nonEmpty.nullable(),
-    uncertainty: schemas/* enum */.k5(GRAPH_UNCERTAINTY_STATES),
-    impact: schemas/* enum */.k5(GRAPH_IMPACT_STATES),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    uncertainty: schemas/* enum */.k5n(GRAPH_UNCERTAINTY_STATES),
+    impact: schemas/* enum */.k5n(GRAPH_IMPACT_STATES),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const evidenceSchema = schemas/* object */.Ik({
+const evidenceSchema = schemas/* object */.Ikc({
     id: nonEmpty,
     path: nonEmpty,
     startLine: schemas_positiveInteger,
     startColumn: schemas_positiveInteger,
     endLine: schemas_positiveInteger,
     endColumn: schemas_positiveInteger,
-    role: schemas/* enum */.k5(EVIDENCE_ROLES),
-    snippet: schemas/* string */.Yj().nullable(),
+    role: schemas/* enum */.k5n(EVIDENCE_ROLES),
+    snippet: schemas/* string */.YjP().nullable(),
 })
     .strict();
-const diagnosticSchema = schemas/* object */.Ik({
+const diagnosticSchema = schemas/* object */.Ikc({
     code: nonEmpty,
-    severity: schemas/* enum */.k5(DIAGNOSTIC_SEVERITIES),
+    severity: schemas/* enum */.k5n(DIAGNOSTIC_SEVERITIES),
     message: nonEmpty,
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const policyOutcomeSchema = schemas/* object */.Ik({
-    ruleId: schemas/* enum */.k5(POLICY_RULE_IDS),
-    outcome: schemas/* enum */.k5(POLICY_OUTCOMES),
-    severity: schemas/* enum */.k5(POLICY_SEVERITIES),
-    blocking: schemas/* boolean */.zM(),
-    reasonCode: schemas/* enum */.k5(POLICY_REASON_CODES),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+const policyOutcomeSchema = schemas/* object */.Ikc({
+    ruleId: schemas/* enum */.k5n(POLICY_RULE_IDS),
+    outcome: schemas/* enum */.k5n(POLICY_OUTCOMES),
+    severity: schemas/* enum */.k5n(POLICY_SEVERITIES),
+    blocking: schemas/* boolean */.zMY(),
+    reasonCode: schemas/* enum */.k5n(POLICY_REASON_CODES),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const impactReasonSchema = schemas/* object */.Ik({
-    category: schemas/* enum */.k5(IMPACT_CATEGORIES),
-    reasonCode: schemas/* enum */.k5(IMPACT_REASON_CODES),
+const impactReasonSchema = schemas/* object */.Ikc({
+    category: schemas/* enum */.k5n(IMPACT_CATEGORIES),
+    reasonCode: schemas/* enum */.k5n(IMPACT_REASON_CODES),
     subject: nonEmpty,
     sourceChangePath: nonEmpty.nullable(),
 })
     .strict();
-const localCausalEffectSchema = schemas/* object */.Ik({
-    direction: schemas/* enum */.k5(TABLE_ACCESS_DIRECTIONS),
+const localCausalEffectSchema = schemas/* object */.Ikc({
+    direction: schemas/* enum */.k5n(TABLE_ACCESS_DIRECTIONS),
     table: nonEmpty,
-    causalClass: schemas/* enum */.k5(['local_interaction_synchronous', 'local_interaction_asynchronous']),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    causalClass: schemas/* enum */.k5n(['local_interaction_synchronous', 'local_interaction_asynchronous']),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const distributedCausalEffectSchema = schemas/* object */.Ik({
-    direction: schemas/* enum */.k5(TABLE_ACCESS_DIRECTIONS),
+const distributedCausalEffectSchema = schemas/* object */.Ikc({
+    direction: schemas/* enum */.k5n(TABLE_ACCESS_DIRECTIONS),
     table: nonEmpty,
-    causalClass: schemas/* literal */.eu('distributed_conditional'),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    causalClass: schemas/* literal */.euz('distributed_conditional'),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const authorizationSummarySchema = schemas/* object */.Ik({
+const authorizationSummarySchema = schemas/* object */.Ikc({
     metadataKey: nonEmpty,
-    scope: schemas/* enum */.k5(['controller', 'method']),
-    source: schemas/* enum */.k5(AUTHORIZATION_METADATA_SOURCES),
+    scope: schemas/* enum */.k5n(['controller', 'method']),
+    source: schemas/* enum */.k5n(AUTHORIZATION_METADATA_SOURCES),
     valueShape: authorizationValueShapeSchema,
-    enforcementState: schemas/* enum */.k5(AUTHORIZATION_ENFORCEMENT_STATES),
+    enforcementState: schemas/* enum */.k5n(AUTHORIZATION_ENFORCEMENT_STATES),
     guardName: nonEmpty.nullable(),
-    evidenceIds: schemas/* array */.YO(nonEmpty),
+    evidenceIds: schemas/* array */.YOg(nonEmpty),
 })
     .strict();
-const sceneSchema = schemas/* object */.Ik({
-    nodes: schemas/* array */.YO(nodeSchema),
-    edges: schemas/* array */.YO(edgeSchema),
-    evidence: schemas/* array */.YO(evidenceSchema),
-    omitted: schemas/* object */.Ik({
+const sceneSchema = schemas/* object */.Ikc({
+    nodes: schemas/* array */.YOg(nodeSchema),
+    edges: schemas/* array */.YOg(edgeSchema),
+    evidence: schemas/* array */.YOg(evidenceSchema),
+    omitted: schemas/* object */.Ikc({
         nodes: nonNegativeInteger,
         edges: nonNegativeInteger,
         evidence: nonNegativeInteger,
@@ -25048,19 +25048,19 @@ const sceneSchema = schemas/* object */.Ik({
         .strict(),
 })
     .strict();
-const architectureOverviewSchema = schemas/* object */.Ik({
+const architectureOverviewSchema = schemas/* object */.Ikc({
     rootId: nonEmpty,
-    rootCapabilities: schemas/* object */.Ik({
-        endpoints: schemas/* literal */.eu('available'),
-        interactionHandlers: schemas/* enum */.k5(['available', 'unavailable']),
+    rootCapabilities: schemas/* object */.Ikc({
+        endpoints: schemas/* literal */.euz('available'),
+        interactionHandlers: schemas/* enum */.k5n(['available', 'unavailable']),
     })
         .strict(),
-    supportedRoots: schemas/* object */.Ik({
+    supportedRoots: schemas/* object */.Ikc({
         endpoints: nonNegativeInteger,
         interactionHandlers: nonNegativeInteger,
     })
         .strict(),
-    summary: schemas/* object */.Ik({
+    summary: schemas/* object */.Ikc({
         metricRecords: nonNegativeInteger,
         notReachedFromSupportedRoots: nonNegativeInteger,
         uniquelyOwnedClasses: nonNegativeInteger,
@@ -25068,11 +25068,11 @@ const architectureOverviewSchema = schemas/* object */.Ik({
         ownershipUnknownClasses: nonNegativeInteger,
     })
         .strict(),
-    metricLegends: schemas/* array */.YO(schemas/* object */.Ik({
-        metric: schemas/* enum */.k5(ARCHITECTURE_METRIC_KINDS),
+    metricLegends: schemas/* array */.YOg(schemas/* object */.Ikc({
+        metric: schemas/* enum */.k5n(ARCHITECTURE_METRIC_KINDS),
         eligibleRecords: nonNegativeInteger,
         maximum: nonNegativeInteger,
-        percentiles: schemas/* object */.Ik({
+        percentiles: schemas/* object */.Ikc({
             p50: nonNegativeInteger,
             p75: nonNegativeInteger,
             p90: nonNegativeInteger,
@@ -25080,30 +25080,30 @@ const architectureOverviewSchema = schemas/* object */.Ik({
             .strict(),
     })
         .strict()),
-    records: schemas/* array */.YO(schemas/* object */.Ik({
+    records: schemas/* array */.YOg(schemas/* object */.Ikc({
         recordId: nonEmpty,
-        recordKind: schemas/* enum */.k5(ARCHITECTURE_RECORD_KINDS),
-        metrics: schemas/* array */.YO(schemas/* object */.Ik({
-            metric: schemas/* enum */.k5(ARCHITECTURE_METRIC_KINDS),
+        recordKind: schemas/* enum */.k5n(ARCHITECTURE_RECORD_KINDS),
+        metrics: schemas/* array */.YOg(schemas/* object */.Ikc({
+            metric: schemas/* enum */.k5n(ARCHITECTURE_METRIC_KINDS),
             value: nonNegativeInteger,
-            heat: schemas/* enum */.k5(ARCHITECTURE_HEAT_BANDS),
+            heat: schemas/* enum */.k5n(ARCHITECTURE_HEAT_BANDS),
         })
             .strict()),
-        reachability: schemas/* enum */.k5(ARCHITECTURE_REACHABILITY_STATES),
+        reachability: schemas/* enum */.k5n(ARCHITECTURE_REACHABILITY_STATES),
     })
         .strict()),
-    moduleOwnership: schemas/* array */.YO(schemas/* object */.Ik({
+    moduleOwnership: schemas/* array */.YOg(schemas/* object */.Ikc({
         recordId: nonEmpty,
-        recordKind: schemas/* enum */.k5(['class', 'method']),
-        state: schemas/* enum */.k5(MODULE_OWNERSHIP_STATES),
-        moduleIds: schemas/* array */.YO(nonEmpty),
+        recordKind: schemas/* enum */.k5n(['class', 'method']),
+        state: schemas/* enum */.k5n(MODULE_OWNERSHIP_STATES),
+        moduleIds: schemas/* array */.YOg(nonEmpty),
     })
         .strict()),
     scene: sceneSchema,
 })
     .strict();
-const graphReportDocumentSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* enum */.k5([
+const graphReportDocumentSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* enum */.k5n([
         GRAPH_REPORT_SCHEMA_VERSION,
         GRAPH_REPORT_SCHEMA_V2_VERSION,
         GRAPH_REPORT_SCHEMA_V3_VERSION,
@@ -25114,34 +25114,34 @@ const graphReportDocumentSchema = schemas/* object */.Ik({
         GRAPH_REPORT_SCHEMA_V8_VERSION,
         GRAPH_REPORT_SCHEMA_V9_VERSION,
     ]),
-    analysis: schemas/* object */.Ik({
+    analysis: schemas/* object */.Ikc({
         id: nonEmpty,
         schemaVersion: nonEmpty,
-        resultState: schemas/* enum */.k5(ANALYSIS_RESULT_STATES)
+        resultState: schemas/* enum */.k5n(ANALYSIS_RESULT_STATES)
             .refine((state) => state === 'completed' || state === 'completed_with_gaps'),
-        repositoryRevision: schemas/* string */.Yj().nullable(),
+        repositoryRevision: schemas/* string */.YjP().nullable(),
         toolName: nonEmpty,
         toolVersion: nonEmpty,
     })
         .strict(),
-    policy: schemas/* object */.Ik({
-        state: schemas/* enum */.k5(['not_supplied', 'supplied']),
-        schemaVersion: schemas/* string */.Yj().nullable(),
+    policy: schemas/* object */.Ikc({
+        state: schemas/* enum */.k5n(['not_supplied', 'supplied']),
+        schemaVersion: schemas/* string */.YjP().nullable(),
     })
         .strict(),
-    impact: schemas/* object */.Ik({
-        state: schemas/* enum */.k5(['not_supplied', 'supplied']),
-        schemaVersion: schemas/* string */.Yj().nullable(),
-        side: schemas/* enum */.k5(IMPACT_GRAPH_SIDES).nullable(),
+    impact: schemas/* object */.Ikc({
+        state: schemas/* enum */.k5n(['not_supplied', 'supplied']),
+        schemaVersion: schemas/* string */.YjP().nullable(),
+        side: schemas/* enum */.k5n(IMPACT_GRAPH_SIDES).nullable(),
     })
         .strict(),
-    limits: schemas/* object */.Ik({
+    limits: schemas/* object */.Ikc({
         maxNodesPerEndpoint: schemas_positiveInteger,
         maxEdgesPerEndpoint: schemas_positiveInteger,
         maxEvidencePerEndpoint: schemas_positiveInteger,
     })
         .strict(),
-    summary: schemas/* object */.Ik({
+    summary: schemas/* object */.Ikc({
         endpoints: nonNegativeInteger,
         endpointsWithGuards: nonNegativeInteger,
         endpointsWithDiagnostics: nonNegativeInteger,
@@ -25159,47 +25159,47 @@ const graphReportDocumentSchema = schemas/* object */.Ik({
         multipleOwnerClasses: nonNegativeInteger.optional(),
     })
         .strict(),
-    endpoints: schemas/* array */.YO(schemas/* object */.Ik({
+    endpoints: schemas/* array */.YOg(schemas/* object */.Ikc({
         endpointId: nonEmpty,
-        httpMethod: schemas/* enum */.k5(HTTP_METHODS),
-        path: schemas/* string */.Yj().startsWith('/'),
-        handler: schemas/* string */.Yj().nullable(),
-        selectionStatus: schemas/* enum */.k5(['resolved', 'ambiguous', 'unresolved']),
-        directGuardState: schemas/* enum */.k5(DIRECT_GUARD_STATES),
-        globalGuardState: schemas/* enum */.k5(GLOBAL_GUARD_STATES),
-        effectiveGuardState: schemas/* enum */.k5(EFFECTIVE_GUARD_STATES),
-        guards: schemas/* array */.YO(nonEmpty),
-        mutationClassification: schemas/* enum */.k5(MUTATION_CLASSIFICATIONS),
-        dbReads: schemas/* array */.YO(nonEmpty),
-        dbWrites: schemas/* array */.YO(nonEmpty),
-        localCausalEffects: schemas/* array */.YO(localCausalEffectSchema).optional(),
-        distributedConditionalEffects: schemas/* array */.YO(distributedCausalEffectSchema).optional(),
-        jobQueueBranchIds: schemas/* array */.YO(nonEmpty).optional(),
-        authorizationRequirements: schemas/* array */.YO(authorizationSummarySchema).optional(),
-        diagnostics: schemas/* array */.YO(diagnosticSchema),
-        policyOutcomes: schemas/* array */.YO(policyOutcomeSchema),
-        impact: schemas/* enum */.k5(GRAPH_IMPACT_STATES),
-        impactReasons: schemas/* array */.YO(impactReasonSchema),
+        httpMethod: schemas/* enum */.k5n(HTTP_METHODS),
+        path: schemas/* string */.YjP().startsWith('/'),
+        handler: schemas/* string */.YjP().nullable(),
+        selectionStatus: schemas/* enum */.k5n(['resolved', 'ambiguous', 'unresolved']),
+        directGuardState: schemas/* enum */.k5n(DIRECT_GUARD_STATES),
+        globalGuardState: schemas/* enum */.k5n(GLOBAL_GUARD_STATES),
+        effectiveGuardState: schemas/* enum */.k5n(EFFECTIVE_GUARD_STATES),
+        guards: schemas/* array */.YOg(nonEmpty),
+        mutationClassification: schemas/* enum */.k5n(MUTATION_CLASSIFICATIONS),
+        dbReads: schemas/* array */.YOg(nonEmpty),
+        dbWrites: schemas/* array */.YOg(nonEmpty),
+        localCausalEffects: schemas/* array */.YOg(localCausalEffectSchema).optional(),
+        distributedConditionalEffects: schemas/* array */.YOg(distributedCausalEffectSchema).optional(),
+        jobQueueBranchIds: schemas/* array */.YOg(nonEmpty).optional(),
+        authorizationRequirements: schemas/* array */.YOg(authorizationSummarySchema).optional(),
+        diagnostics: schemas/* array */.YOg(diagnosticSchema),
+        policyOutcomes: schemas/* array */.YOg(policyOutcomeSchema),
+        impact: schemas/* enum */.k5n(GRAPH_IMPACT_STATES),
+        impactReasons: schemas/* array */.YOg(impactReasonSchema),
         scene: sceneSchema,
     })
         .strict()),
-    interactionHandlers: schemas/* array */.YO(schemas/* object */.Ik({
+    interactionHandlers: schemas/* array */.YOg(schemas/* object */.Ikc({
         handlerId: nonEmpty,
-        kind: schemas/* enum */.k5(INTERACTION_KINDS).refine((kind) => kind !== 'outbound_http'),
+        kind: schemas/* enum */.k5n(INTERACTION_KINDS).refine((kind) => kind !== 'outbound_http'),
         target: nonEmpty,
         method: nonEmpty,
-        registrationState: schemas/* enum */.k5(HANDLER_REGISTRATION_STATES),
-        boundary: schemas/* enum */.k5(INTERACTION_BOUNDARY_STATES),
-        causalClass: schemas/* enum */.k5([
+        registrationState: schemas/* enum */.k5n(HANDLER_REGISTRATION_STATES),
+        boundary: schemas/* enum */.k5n(INTERACTION_BOUNDARY_STATES),
+        causalClass: schemas/* enum */.k5n([
             'local_interaction_synchronous',
             'local_interaction_asynchronous',
             'distributed_conditional',
             'unknown',
         ]),
-        dbReads: schemas/* array */.YO(nonEmpty),
-        dbWrites: schemas/* array */.YO(nonEmpty),
-        diagnostics: schemas/* array */.YO(diagnosticSchema),
-        producerInteractionIds: schemas/* array */.YO(nonEmpty),
+        dbReads: schemas/* array */.YOg(nonEmpty),
+        dbWrites: schemas/* array */.YOg(nonEmpty),
+        diagnostics: schemas/* array */.YOg(diagnosticSchema),
+        producerInteractionIds: schemas/* array */.YOg(nonEmpty),
         jobQueueDispatch: jobQueueDispatchSchema.nullable().optional(),
         scene: sceneSchema,
     })
@@ -30744,12 +30744,12 @@ const GITHUB_ANNOTATION_LEVELS = ['notice', 'warning', 'error'];
 
 
 
-const schemas_count = schemas/* number */.ai().int().nonnegative();
-const coordinate = schemas/* number */.ai().int().positive().nullable();
-const githubAnnotationProjectionSchema = schemas/* object */.Ik({
-    level: schemas/* enum */.k5(GITHUB_ANNOTATION_LEVELS),
-    title: schemas/* string */.Yj().min(1).max(128),
-    message: schemas/* string */.Yj().min(1).max(1_024),
+const schemas_count = schemas/* number */.aig().int().nonnegative();
+const coordinate = schemas/* number */.aig().int().positive().nullable();
+const githubAnnotationProjectionSchema = schemas/* object */.Ikc({
+    level: schemas/* enum */.k5n(GITHUB_ANNOTATION_LEVELS),
+    title: schemas/* string */.YjP().min(1).max(128),
+    message: schemas/* string */.YjP().min(1).max(1_024),
     path: repositoryRelativePathSchema.nullable(),
     startLine: coordinate,
     endLine: coordinate,
@@ -30790,33 +30790,33 @@ const githubAnnotationProjectionSchema = schemas/* object */.Ik({
         });
     }
 });
-const githubCiProjectionSchema = schemas/* object */.Ik({
-    adapterVersion: schemas/* literal */.eu(GITHUB_ACTION_ADAPTER_VERSION),
+const githubCiProjectionSchema = schemas/* object */.Ikc({
+    adapterVersion: schemas/* literal */.euz(GITHUB_ACTION_ADAPTER_VERSION),
     evaluationId: stableIdSchema,
-    outcome: schemas/* enum */.k5(CI_EVALUATION_OUTCOMES),
-    summaryMarkdown: schemas/* string */.Yj()
+    outcome: schemas/* enum */.k5n(CI_EVALUATION_OUTCOMES),
+    summaryMarkdown: schemas/* string */.YjP()
         .min(1)
         .refine((value) => Buffer.byteLength(value) <= GITHUB_ACTION_MAX_SUMMARY_BYTES, 'GitHub summary exceeds its byte limit.'),
-    annotations: schemas/* array */.YO(githubAnnotationProjectionSchema).max(GITHUB_ACTION_MAX_ANNOTATIONS),
+    annotations: schemas/* array */.YOg(githubAnnotationProjectionSchema).max(GITHUB_ACTION_MAX_ANNOTATIONS),
     annotationCount: schemas_count.max(GITHUB_ACTION_MAX_ANNOTATIONS),
     omittedAnnotationCount: schemas_count,
 })
     .strict()
     .refine(({ annotations, annotationCount }) => annotations.length === annotationCount, 'Published annotation count does not match the annotation collection.');
-const artifactFileSchema = schemas/* object */.Ik({
+const artifactFileSchema = schemas/* object */.Ikc({
     path: repositoryRelativePathSchema,
     bytes: schemas_count,
     contentHash: contentHashSchema,
 })
     .strict();
-const githubActionArtifactManifestSchema = schemas/* object */.Ik({
-    schemaVersion: schemas/* literal */.eu(GITHUB_ACTION_ARTIFACT_SCHEMA_VERSION),
-    adapterVersion: schemas/* literal */.eu(GITHUB_ACTION_ADAPTER_VERSION),
+const githubActionArtifactManifestSchema = schemas/* object */.Ikc({
+    schemaVersion: schemas/* literal */.euz(GITHUB_ACTION_ARTIFACT_SCHEMA_VERSION),
+    adapterVersion: schemas/* literal */.euz(GITHUB_ACTION_ADAPTER_VERSION),
     evaluationId: stableIdSchema,
-    outcome: schemas/* enum */.k5(CI_EVALUATION_OUTCOMES),
-    annotations: schemas/* object */.Ik({ published: schemas_count.max(GITHUB_ACTION_MAX_ANNOTATIONS), omitted: schemas_count })
+    outcome: schemas/* enum */.k5n(CI_EVALUATION_OUTCOMES),
+    annotations: schemas/* object */.Ikc({ published: schemas_count.max(GITHUB_ACTION_MAX_ANNOTATIONS), omitted: schemas_count })
         .strict(),
-    files: schemas/* array */.YO(artifactFileSchema),
+    files: schemas/* array */.YOg(artifactFileSchema),
 })
     .strict()
     .superRefine((manifest, context) => {

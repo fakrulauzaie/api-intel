@@ -12,7 +12,7 @@
   "input": {
     "packageManager": "pnpm",
     "lockfile": "pnpm-lock.yaml",
-    "lockfileSha256": "73322e1761fdc41ef5c53a35e113e992e8481e2d22a2763c08ca7b229c045bd3",
+    "lockfileSha256": "1ce20656075ada818900750329d1662641f58c6718db95a54ed42d90de58c630",
     "environment": {
       "platform": "win32",
       "architecture": "x64"
@@ -32,17 +32,17 @@
     "note": "Declared SPDX values and packaged license texts are evidence inputs, not legal advice."
   },
   "summary": {
-    "packages": 189,
+    "packages": 188,
     "byScope": {
-      "production": 8,
+      "production": 7,
       "development": 181
     },
     "byDeclaredLicense": {
-      "Apache-2.0": 14,
+      "Apache-2.0": 16,
       "BSD-2-Clause": 6,
       "BSD-3-Clause": 5,
       "ISC": 11,
-      "MIT": 152,
+      "MIT": 149,
       "Python-2.0": 1
     }
   },
@@ -383,10 +383,10 @@
     },
     {
       "name": "@modelcontextprotocol/core",
-      "version": "2.0.0",
+      "version": "2.3.0",
       "scope": "production",
       "direct": false,
-      "declaredLicense": "MIT",
+      "declaredLicense": "Apache-2.0",
       "repository": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
       "licenseFiles": [
         {
@@ -397,10 +397,10 @@
     },
     {
       "name": "@modelcontextprotocol/server",
-      "version": "2.0.0",
+      "version": "2.3.0",
       "scope": "production",
       "direct": true,
-      "declaredLicense": "MIT",
+      "declaredLicense": "Apache-2.0",
       "repository": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
       "licenseFiles": [
         {
@@ -947,7 +947,7 @@
     },
     {
       "name": "brace-expansion",
-      "version": "1.1.18",
+      "version": "1.1.21",
       "scope": "development",
       "direct": false,
       "declaredLicense": "MIT",
@@ -961,7 +961,7 @@
     },
     {
       "name": "brace-expansion",
-      "version": "2.1.4",
+      "version": "2.1.7",
       "scope": "development",
       "direct": false,
       "declaredLicense": "MIT",
@@ -1087,7 +1087,7 @@
     },
     {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.1",
       "scope": "development",
       "direct": false,
       "declaredLicense": "MIT",
@@ -2345,7 +2345,7 @@
     },
     {
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "scope": "development",
       "direct": false,
       "declaredLicense": "BSD-3-Clause",
@@ -2564,7 +2564,7 @@
     },
     {
       "name": "vite",
-      "version": "7.3.6",
+      "version": "7.3.8",
       "scope": "development",
       "direct": false,
       "declaredLicense": "MIT",
@@ -2648,23 +2648,9 @@
     },
     {
       "name": "zod",
-      "version": "4.1.5",
+      "version": "4.6.6",
       "scope": "production",
       "direct": true,
-      "declaredLicense": "MIT",
-      "repository": "git+https://github.com/colinhacks/zod.git",
-      "licenseFiles": [
-        {
-          "name": "LICENSE",
-          "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
-        }
-      ]
-    },
-    {
-      "name": "zod",
-      "version": "4.5.4",
-      "scope": "production",
-      "direct": false,
       "declaredLicense": "MIT",
       "repository": "git+https://github.com/colinhacks/zod.git",
       "licenseFiles": [

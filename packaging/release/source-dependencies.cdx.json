@@ -21,7 +21,7 @@
       { "name": "api-intel:lockfile", "value": "pnpm-lock.yaml" },
       {
         "name": "api-intel:lockfile-sha256",
-        "value": "73322e1761fdc41ef5c53a35e113e992e8481e2d22a2763c08ca7b229c045bd3"
+        "value": "1ce20656075ada818900750329d1662641f58c6718db95a54ed42d90de58c630"
       },
       {
         "name": "api-intel:scope",
@@ -308,11 +308,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40modelcontextprotocol/core@2.0.0",
+      "bom-ref": "pkg:npm/%40modelcontextprotocol/core@2.3.0",
       "name": "@modelcontextprotocol/core",
-      "version": "2.0.0",
-      "purl": "pkg:npm/%40modelcontextprotocol/core@2.0.0",
-      "licenses": [{ "license": { "id": "MIT" } }],
+      "version": "2.3.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/core@2.3.0",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "production" },
         { "name": "api-intel:direct-dependency", "value": "false" }
@@ -320,11 +320,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40modelcontextprotocol/server@2.0.0",
+      "bom-ref": "pkg:npm/%40modelcontextprotocol/server@2.3.0",
       "name": "@modelcontextprotocol/server",
-      "version": "2.0.0",
-      "purl": "pkg:npm/%40modelcontextprotocol/server@2.0.0",
-      "licenses": [{ "license": { "id": "MIT" } }],
+      "version": "2.3.0",
+      "purl": "pkg:npm/%40modelcontextprotocol/server@2.3.0",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "production" },
         { "name": "api-intel:direct-dependency", "value": "true" }
@@ -800,10 +800,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/brace-expansion@1.1.18",
+      "bom-ref": "pkg:npm/brace-expansion@1.1.21",
       "name": "brace-expansion",
-      "version": "1.1.18",
-      "purl": "pkg:npm/brace-expansion@1.1.18",
+      "version": "1.1.21",
+      "purl": "pkg:npm/brace-expansion@1.1.21",
       "licenses": [{ "license": { "id": "MIT" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "development" },
@@ -812,10 +812,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/brace-expansion@2.1.4",
+      "bom-ref": "pkg:npm/brace-expansion@2.1.7",
       "name": "brace-expansion",
-      "version": "2.1.4",
-      "purl": "pkg:npm/brace-expansion@2.1.4",
+      "version": "2.1.7",
+      "purl": "pkg:npm/brace-expansion@2.1.7",
       "licenses": [{ "license": { "id": "MIT" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "development" },
@@ -920,10 +920,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/cross-spawn@7.0.6",
+      "bom-ref": "pkg:npm/cross-spawn@7.1.1",
       "name": "cross-spawn",
-      "version": "7.0.6",
-      "purl": "pkg:npm/cross-spawn@7.0.6",
+      "version": "7.1.1",
+      "purl": "pkg:npm/cross-spawn@7.1.1",
       "licenses": [{ "license": { "id": "MIT" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "development" },
@@ -2012,10 +2012,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/source-map-js@1.2.1",
+      "bom-ref": "pkg:npm/source-map-js@1.2.2",
       "name": "source-map-js",
-      "version": "1.2.1",
-      "purl": "pkg:npm/source-map-js@1.2.1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/source-map-js@1.2.2",
       "licenses": [{ "license": { "id": "BSD-3-Clause" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "development" },
@@ -2204,10 +2204,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/vite@7.3.6",
+      "bom-ref": "pkg:npm/vite@7.3.8",
       "name": "vite",
-      "version": "7.3.6",
-      "purl": "pkg:npm/vite@7.3.6",
+      "version": "7.3.8",
+      "purl": "pkg:npm/vite@7.3.8",
       "licenses": [{ "license": { "id": "MIT" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "development" },
@@ -2276,26 +2276,14 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/zod@4.1.5",
+      "bom-ref": "pkg:npm/zod@4.6.6",
       "name": "zod",
-      "version": "4.1.5",
-      "purl": "pkg:npm/zod@4.1.5",
+      "version": "4.6.6",
+      "purl": "pkg:npm/zod@4.6.6",
       "licenses": [{ "license": { "id": "MIT" } }],
       "properties": [
         { "name": "api-intel:dependency-scope", "value": "production" },
         { "name": "api-intel:direct-dependency", "value": "true" }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/zod@4.5.4",
-      "name": "zod",
-      "version": "4.5.4",
-      "purl": "pkg:npm/zod@4.5.4",
-      "licenses": [{ "license": { "id": "MIT" } }],
-      "properties": [
-        { "name": "api-intel:dependency-scope", "value": "production" },
-        { "name": "api-intel:direct-dependency", "value": "false" }
       ]
     }
   ]

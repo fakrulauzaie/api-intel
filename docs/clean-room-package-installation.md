@@ -1,7 +1,6 @@
 # Clean-Room Package Installation
 
 Status: Phase O2.3 source-archive gate complete
-Verification date: 2026-09-15 (post-publication source-tree refresh)
 Publication status: exact registry package independently verified by O5.3 on 2026-09-14
 
 Phase O2.3 originally proved the reviewed source archive from Phase O2.2 in isolated
@@ -12,17 +11,16 @@ evidence.
 
 ## Verified environment
 
-The current source-tree report used Windows x64, Node.js 22.13.1, npm 10.9.2, and pnpm
-11.21.0.
+The current source-tree report records the verification date and the exact npm and
+pnpm versions. The public dependency refresh uses Windows x64, Node.js 22.13.1,
+npm 10.9.2, and pnpm 11.19.0.
 Both package managers installed the same
 `@fakrulauzaie/api-intel@0.1.0-alpha.1` archive under a newly created operating-system
 temporary directory. Runtime dependencies and the installed package resolved only
 inside that temporary tree; the source workspace's `node_modules` was not used.
 
-This is exact-environment verification, not a broad npm, pnpm, Windows, or Node.js
-support promise. In particular, this local pnpm observation does not change the
-maintained pnpm 11.19.0 release matrix. Compatibility claims are expanded separately
-in Phase O3.1 and O5.3.
+This evidence is scoped to the recorded environment. Compatibility claims are expanded
+separately in Phase O3.1 and O5.3.
 
 ## Exercised installed surfaces
 

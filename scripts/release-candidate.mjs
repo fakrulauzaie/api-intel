@@ -120,6 +120,7 @@ function validateVersions({
   manifest,
   distribution,
   packageContents,
+  packageContentsPath,
   inventory,
   vulnerability,
   changelog,
@@ -127,7 +128,7 @@ function validateVersions({
   const versions = new Map([
     ['package.json', manifest.version],
     ['packaging/npm/distribution-contract.json', distribution.packageVersion],
-    ['packaging/npm/package-contents.json', packageContents.package.version],
+    [packageContentsPath, packageContents.package.version],
     ['docs/legal/dependency-license-inventory.json', inventory.project.version],
     ['packaging/release/dependency-vulnerability-report.json', vulnerability.package.version],
   ]);
@@ -144,31 +145,25 @@ function validateVersions({
 
 async function main() {
   const mode = parseMode(process.argv.slice(2));
-  const [
-    policy,
-    manifest,
-    distribution,
-    packageContents,
-    inventory,
-    vulnerability,
-    changelog,
-    lockfile,
-  ] = await Promise.all([
-    readJson(policyPath),
-    readJson(resolve(repositoryRoot, 'package.json')),
-    readJson(resolve(repositoryRoot, 'packaging/npm/distribution-contract.json')),
-    readJson(resolve(repositoryRoot, 'packaging/npm/package-contents.json')),
-    readJson(resolve(repositoryRoot, 'docs/legal/dependency-license-inventory.json')),
-    readJson(resolve(repositoryRoot, 'packaging/release/dependency-vulnerability-report.json')),
-    readFile(resolve(repositoryRoot, 'CHANGELOG.md'), 'utf8'),
-    readFile(resolve(repositoryRoot, 'pnpm-lock.yaml')),
-  ]);
+  const [policy, manifest, distribution, inventory, vulnerability, changelog, lockfile] =
+    await Promise.all([
+      readJson(policyPath),
+      readJson(resolve(repositoryRoot, 'package.json')),
+      readJson(resolve(repositoryRoot, 'packaging/npm/distribution-contract.json')),
+      readJson(resolve(repositoryRoot, 'docs/legal/dependency-license-inventory.json')),
+      readJson(resolve(repositoryRoot, 'packaging/release/dependency-vulnerability-report.json')),
+      readFile(resolve(repositoryRoot, 'CHANGELOG.md'), 'utf8'),
+      readFile(resolve(repositoryRoot, 'pnpm-lock.yaml')),
+    ]);
   if (policy.schemaVersion !== '1.0.0') throw new Error('Unknown release-integrity policy.');
   if (manifest.name !== policy.package) throw new Error('Release policy package identity drifted.');
   const explicitPublic = mode === '--check-public' || mode === '--write-public';
   const stagedPublicCandidate =
     process.env.API_INTEL_PUBLIC_CANDIDATE === '1' || !Object.hasOwn(manifest, 'private');
   const publicRelease = explicitPublic || stagedPublicCandidate;
+  const packageContentsPath = publicRelease
+    ? 'packaging/npm/public-package-contents.json'
+    : 'packaging/npm/package-contents.json';
   if (stagedPublicCandidate) {
     if (Object.hasOwn(manifest, 'private')) {
       throw new Error('The staged public candidate must omit the private manifest property.');
@@ -188,10 +183,12 @@ async function main() {
   ) {
     throw new Error('The retained dependency vulnerability decision does not pass.');
   }
+  const packageContents = await readJson(resolve(repositoryRoot, packageContentsPath));
   validateVersions({
     manifest,
     distribution,
     packageContents,
+    packageContentsPath,
     inventory,
     vulnerability,
     changelog,

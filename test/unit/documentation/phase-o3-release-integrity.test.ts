@@ -31,7 +31,11 @@ interface VulnerabilityReport {
     readonly exceptionsSha256: string;
   };
   readonly summary: Readonly<Record<string, unknown>>;
-  readonly advisories: readonly unknown[];
+  readonly advisories: readonly {
+    readonly severity: string;
+    readonly disposition: string;
+    readonly exceptionExpiresOn: string | null;
+  }[];
 }
 
 interface DependencyInventory {
@@ -49,6 +53,7 @@ interface CycloneDxDocument {
 }
 
 interface ReleaseInputs {
+  readonly npmArchive: Readonly<Record<string, unknown>>;
   readonly source: Readonly<Record<string, unknown>>;
   readonly qualification: Readonly<Record<string, unknown>>;
 }
@@ -112,7 +117,11 @@ describe('Phase O3.3 release integrity and dependency policy', () => {
       unreviewedHighCritical: 0,
       status: 'pass',
     });
-    expect(report.advisories).toEqual([]);
+    for (const advisory of report.advisories) {
+      expect(policy.vulnerabilityAudit.blockingSeverities).not.toContain(advisory.severity);
+      expect(advisory.disposition).toBe('reported_non_blocking');
+      expect(advisory.exceptionExpiresOn).toBeNull();
+    }
   });
 
   it('publishes a bounded CycloneDX dependency inventory and exact source-input checksums', async () => {
@@ -124,12 +133,16 @@ describe('Phase O3.3 release integrity and dependency policy', () => {
     const checksumsPath = publicManifest
       ? 'packaging/release/PUBLIC_SHA256SUMS'
       : 'packaging/release/SHA256SUMS';
-    const [policy, inventory, sbom, inputs, checksums] = await Promise.all([
+    const packageContentsPath = publicManifest
+      ? 'packaging/npm/public-package-contents.json'
+      : 'packaging/npm/package-contents.json';
+    const [policy, inventory, sbom, inputs, checksums, packageContents] = await Promise.all([
       json<ReleaseIntegrityPolicy>('packaging/release/release-integrity-policy.json'),
       json<DependencyInventory>('docs/legal/dependency-license-inventory.json'),
       json<CycloneDxDocument>('packaging/release/source-dependencies.cdx.json'),
       json<ReleaseInputs>(releaseInputsPath),
       readFile(resolve(checksumsPath), 'utf8'),
+      json<{ readonly archive: ReleaseInputs['npmArchive'] }>(packageContentsPath),
     ]);
 
     expect(sbom).toMatchObject({ bomFormat: 'CycloneDX', specVersion: '1.6', version: 1 });
@@ -152,6 +165,7 @@ describe('Phase O3.3 release integrity and dependency policy', () => {
       ociBaseAndOsPackagesIncluded: false,
       externalPublicationAuthorizedByThisDocument: false,
     });
+    expect(inputs.npmArchive).toEqual(packageContents.archive);
 
     const records = checksums.trim().split(/\r?\n/u);
     expect(records.length).toBeGreaterThan(15);

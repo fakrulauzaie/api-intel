@@ -162,8 +162,8 @@ async function assertProviderMetadata(contract) {
   }
 }
 
-async function buildManifest(contract, distributionContract, packageContents) {
-  const manifest = await readJson(resolve(repositoryRoot, 'package.json'));
+async function buildManifest(contract, distributionContract, manifest, packageContentsPath) {
+  const packageContents = await readJson(resolve(repositoryRoot, packageContentsPath));
   const inputs = await Promise.all(
     contract.metadataInputs.map(async (path) => {
       const bytes = await readFile(resolve(repositoryRoot, path));
@@ -198,7 +198,7 @@ async function buildManifest(contract, distributionContract, packageContents) {
     })),
     metadataInputs: inputs,
     npmPackageManifest: {
-      path: 'packaging/npm/package-contents.json',
+      path: packageContentsPath,
       name: packageContents.package.name,
       version: packageContents.package.version,
       fileCount: packageContents.archive.fileCount,
@@ -240,11 +240,14 @@ async function rebuildAndCompare(contract, temporaryRoot) {
 
 async function main() {
   const mode = parseMode();
-  const [contract, distributionContract, packageContents] = await Promise.all([
+  const [contract, distributionContract, manifest] = await Promise.all([
     readJson(contractPath),
     readJson(resolve(repositoryRoot, 'packaging/npm/distribution-contract.json')),
-    readJson(resolve(repositoryRoot, 'packaging/npm/package-contents.json')),
+    readJson(resolve(repositoryRoot, 'package.json')),
   ]);
+  const packageContentsPath = Object.hasOwn(manifest, 'private')
+    ? 'packaging/npm/package-contents.json'
+    : 'packaging/npm/public-package-contents.json';
   if (contract.schemaVersion !== '1.0.0') throw new Error('Unknown provider artifact contract.');
   await assertAssets(distributionContract);
   await assertProviderMetadata(contract);
@@ -253,7 +256,13 @@ async function main() {
   const temporaryRoot = await mkdtemp(resolve(temporaryParent, 'provider-build-'));
   try {
     await rebuildAndCompare(contract, temporaryRoot);
-    const generated = `${JSON.stringify(await buildManifest(contract, distributionContract, packageContents), null, 2)}\n`;
+    const evidence = await buildManifest(
+      contract,
+      distributionContract,
+      manifest,
+      packageContentsPath,
+    );
+    const generated = `${JSON.stringify(evidence, null, 2)}\n`;
     if (mode === '--write') {
       await mkdir(dirname(manifestPath), { recursive: true });
       await writeFile(manifestPath, generated, 'utf8');

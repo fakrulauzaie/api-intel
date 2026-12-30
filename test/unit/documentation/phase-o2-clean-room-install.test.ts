@@ -113,6 +113,7 @@ interface CleanRoomConsumer {
 
 interface CleanRoomReport {
   readonly schemaVersion: string;
+  readonly generatedAt: string;
   readonly package: {
     readonly name: string;
     readonly version: string;
@@ -183,6 +184,7 @@ describe('Phase O2.3 clean-room package installation', () => {
     });
     expect(report).toMatchObject({
       schemaVersion: '1.0.0',
+      generatedAt: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/u),
       package: {
         name: contract.packageName,
         version: contract.packageVersion,
@@ -197,7 +199,7 @@ describe('Phase O2.3 clean-room package installation', () => {
         architecture: 'x64',
         node: 'v22.13.1',
         npm: '10.9.2',
-        pnpm: '11.21.0',
+        pnpm: '11.19.0',
       },
       isolation: {
         consumerLocation: 'operating_system_temporary_directory',

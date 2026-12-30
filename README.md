@@ -34,15 +34,11 @@ pnpm run cli -- doctor example-nestjs-app
 pnpm run cli -- scan example-nestjs-app --with-graph
 ```
 
-Installing `0.1.0-alpha.3`? Start with the
-[alpha.3 npm support guide](docs/releases/0.1.0-alpha.3-npm-support.md)
-for availability, installation, and verified environments.
-
-For the alpha.1 walkthrough, pin
-`npm install --save-dev --save-exact @fakrulauzaie/api-intel@0.1.0-alpha.1`.
-[First Evidence-Backed Trace](docs/first-use-workflow.md) walks through preflight,
-configuration preview, scanning, trace, comparison, and policy checks with
-that version.
+Install the explicitly prerelease-tagged CLI with
+`npm install --save-dev @fakrulauzaie/api-intel@alpha`. The maintained
+[First Evidence-Backed Trace](docs/first-use-workflow.md) uses only the installed
+`api-intel` binary and explains preflight, configuration preview, scanning, trace,
+comparison, and policy checks.
 
 ## What it can prove
 

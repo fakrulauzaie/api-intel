@@ -8,10 +8,10 @@
   "archive": {
     "filename": "fakrulauzaie-api-intel-0.1.0-alpha.1.tgz",
     "fileCount": 271,
-    "packedBytes": 432416,
-    "unpackedBytes": 2354050,
-    "shasum": "69216bfccb12d06bbe2d57fe2a5a90f775489b73",
-    "integrity": "sha512-1tUiS3lJmYqB1Ay8100RgshLhNQDFet/1ez7KVyYOexX7cUVT/Js2HGZodzauKD+4BIivpZMxXKTIh+fVcUTjg=="
+    "packedBytes": 432392,
+    "unpackedBytes": 2353655,
+    "shasum": "086404c28dbfef7d652777f699ec809690827330",
+    "integrity": "sha512-zrp2DWD2vcshdVbLwP4xNrudnjmFIIzxGkpMNzy9Mxh4rL813/tzl5LW6TwsQpAguKkmaYhoVEdGhFgJMJHdvQ=="
   },
   "budgets": {
     "maximumFileCount": 280,
@@ -53,8 +53,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "size": 3212,
-      "sha256": "dc0f7c97f415f1195726b93ef45c18c3b2816ca7498076688c741b27ab271928",
+      "size": 3180,
+      "sha256": "5fabc56b59e0df662468b8ee3dbe797b1ff5375a5254c662b897a06b918945f4",
       "role": "legal"
     },
     {
@@ -948,7 +948,7 @@
     {
       "path": "dist/mcp/model.js",
       "size": 1648,
-      "sha256": "3f6445d398c505eaef1b1012e98c71da952540ec57c2738ed1e4cd843ddb54fb",
+      "sha256": "c470b46984aa4f087e8a937f6c46e0a63e925d01282162976fb2cafb76beea70",
       "role": "runtime_javascript"
     },
     {
@@ -1637,8 +1637,8 @@
     },
     {
       "path": "docs/legal/dependency-license-inventory.json",
-      "size": 73975,
-      "sha256": "455f21afecf2505bf997b0ddfc26f3d538e0f8ec8cd59c43e791e5107416b434",
+      "size": 73612,
+      "sha256": "3a3d0337f61116fe57c6ef57d9b9741b01451b706c6d3ff5b86aa1a7892b4895",
       "role": "legal_evidence"
     },
     {
@@ -1650,13 +1650,13 @@
     {
       "path": "package.json",
       "size": 5139,
-      "sha256": "64aba67c1e2b4bb03f0b54a70baec861b88c45c3432712fffa874e8502688a23",
+      "sha256": "f3907f782b8ec2f6a2c2e7073e90515084e1452f04c68278807d39126b455c4e",
       "role": "manifest"
     },
     {
       "path": "schemas/api-intel.config.schema.json",
       "size": 39570,
-      "sha256": "3f4f669b9093b1e535c04712b3d5ae1af2c898750224cd9c9177672604676cf6",
+      "sha256": "d157da449c26c76810db0837b2b4db2425bbd1bb55a4dcb5aef73fe119470bbd",
       "role": "data_export"
     },
     {

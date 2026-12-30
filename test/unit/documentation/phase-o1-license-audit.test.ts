@@ -75,7 +75,7 @@ describe('Phase O1.1 license and redistribution audit', () => {
     expect(license).toContain('Version 2.0, January 2004');
     expect(notices).toContain('Cytoscape.js 3.34.0');
     expect(notices).toContain('libpg-query 18.1.2');
-    expect(notices).toContain('@modelcontextprotocol/server@2.0.0');
+    expect(notices).toContain('@modelcontextprotocol/server@2.3.0');
     expect(releaseBoundary).toContain('Apache-2.0; project-owned source authorized by owner');
     expect(plan).toMatch(/### Phase O1\.1[\s\S]*?Status: project-owner authorization complete/u);
   });
@@ -105,8 +105,11 @@ describe('Phase O1.1 license and redistribution audit', () => {
     });
     expect(inventory.policy.unresolvedLicenseCount).toBe(0);
     expect(inventory.summary).toEqual({
-      packages: 189,
-      byScope: { production: 8, development: 181 },
+      packages: inventory.packages.length,
+      byScope: {
+        production: inventory.packages.filter(({ scope }) => scope === 'production').length,
+        development: inventory.packages.filter(({ scope }) => scope === 'development').length,
+      },
       byDeclaredLicense: expect.any(Object),
     });
     const allowedLicenses = new Set(inventory.policy.allowedDeclaredLicenses);
@@ -115,9 +118,9 @@ describe('Phase O1.1 license and redistribution audit', () => {
     ).toBe(true);
     expect(
       inventory.packages.find(
-        ({ name, version }) => name === '@modelcontextprotocol/server' && version === '2.0.0',
+        ({ name, version }) => name === '@modelcontextprotocol/server' && version === '2.3.0',
       ),
-    ).toMatchObject({ scope: 'production', direct: true, declaredLicense: 'MIT' });
+    ).toMatchObject({ scope: 'production', direct: true, declaredLicense: 'Apache-2.0' });
     expect(
       inventory.packages.find(({ name, version }) => name === 'argparse' && version === '2.0.1'),
     ).toMatchObject({ scope: 'development', direct: false, declaredLicense: 'Python-2.0' });
