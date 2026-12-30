@@ -97,6 +97,12 @@ describe('Phase O3.2 reproducible provider and package artifacts', () => {
   });
 
   it('verifies metadata, copied assets, an unprivileged image, and the canonical npm manifest', async () => {
+    const manifest = JSON.parse(await readFile(resolve('package.json'), 'utf8')) as {
+      readonly private?: boolean;
+    };
+    const packageContentsPath = Object.hasOwn(manifest, 'private')
+      ? 'packaging/npm/package-contents.json'
+      : 'packaging/npm/public-package-contents.json';
     const [
       contractText,
       generatedText,
@@ -109,7 +115,7 @@ describe('Phase O3.2 reproducible provider and package artifacts', () => {
       readFile(resolve('packaging/release/provider-artifact-contract.json'), 'utf8'),
       readFile(resolve('packaging/release/reproducible-artifacts.json'), 'utf8'),
       readFile(resolve('packaging/npm/distribution-contract.json'), 'utf8'),
-      readFile(resolve('packaging/npm/package-contents.json'), 'utf8'),
+      readFile(resolve(packageContentsPath), 'utf8'),
       readFile(resolve('packaging/gitlab/Dockerfile'), 'utf8'),
       readFile(resolve('action.yml'), 'utf8'),
       readFile(resolve('templates/api-intel/template.yml'), 'utf8'),
@@ -137,7 +143,7 @@ describe('Phase O3.2 reproducible provider and package artifacts', () => {
     expect(dockerfile).toContain(`USER ${contract.container.runtimeUser}`);
     expect(generated.container).toEqual(contract.container);
     expect(generated.npmPackageManifest).toMatchObject({
-      path: 'packaging/npm/package-contents.json',
+      path: packageContentsPath,
       fileCount: packageContents.archive.fileCount,
       integrity: packageContents.archive.integrity,
     });

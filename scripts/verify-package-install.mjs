@@ -974,6 +974,8 @@ async function createArchive(temporaryRoot, packageContents, options) {
 function assertReport(report, contract, packageContents) {
   if (
     report.schemaVersion !== '1.0.0' ||
+    typeof report.generatedAt !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/u.test(report.generatedAt) ||
     report.package.name !== contract.packageName ||
     report.package.version !== contract.packageVersion ||
     report.package.integrity !== packageContents.archive.integrity ||
@@ -1052,7 +1054,7 @@ async function buildReport(contract, packageContents, temporaryRoot, archive, op
   }
   const report = {
     schemaVersion: '1.0.0',
-    generatedAt: '2026-09-12',
+    generatedAt: new Date().toISOString().slice(0, 10),
     package: {
       name: contract.packageName,
       version: contract.packageVersion,
@@ -1149,7 +1151,13 @@ async function main() {
       process.stdout.write('Wrote packaging/npm/clean-room-install-report.json.\n');
     } else if (mode === '--check') {
       const retained = await readFile(reportPath, 'utf8');
-      if (retained !== serialized) {
+      const retainedReport = JSON.parse(retained);
+      assertReport(retainedReport, contract, packageContents);
+      const comparable = await serializeReport({
+        ...report,
+        generatedAt: retainedReport.generatedAt,
+      });
+      if (retained !== comparable) {
         throw new Error(
           'Clean-room install report is stale; run npm run pack:clean-room:write and review it.',
         );

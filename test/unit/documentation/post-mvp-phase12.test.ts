@@ -118,11 +118,11 @@ describe('Phase 12 expansion groundwork', () => {
 
     expect(ANALYSIS_SCHEMA_VERSION).toBe('1.0.0');
     expect(rootPackage.dependencies).toEqual({
-      '@modelcontextprotocol/server': '2.0.0',
+      '@modelcontextprotocol/server': '2.3.0',
       cytoscape: '3.34.0',
       'libpg-query': '18.1.2',
       typescript: '5.9.3',
-      zod: '4.1.5',
+      zod: '4.6.6',
     });
     expect(spikePackage.private).toBe(true);
     expect(spikePackage.dependencies).toEqual({

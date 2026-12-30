@@ -6,7 +6,7 @@ import { TOOL_NAME, TOOL_VERSION } from '../version.js';
 export const MCP_SERVER_NAME = 'api-intel-artifact-server' as const;
 export const MCP_SERVER_VERSION = '1.2.0' as const;
 export const MCP_SDK_NAME = '@modelcontextprotocol/server' as const;
-export const MCP_SDK_VERSION = '2.0.0' as const;
+export const MCP_SDK_VERSION = '2.3.0' as const;
 export const DEFAULT_MCP_ARTIFACT_MAX_BYTES = 64 * 1_024 * 1_024;
 export const DEFAULT_MCP_ARTIFACT_MAX_COUNT = 64;
 export const DEFAULT_MCP_RESOURCE_MAX_BYTES = 256 * 1_024;

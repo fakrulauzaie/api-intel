@@ -11,17 +11,17 @@
     "githubAction": {
       "directory": "action-dist",
       "fileCount": 12,
-      "fingerprint": "sha256:4901856acce0c7118362d39ac73ae38a5e6d43454e805c7cc134297eae6fdf95",
+      "fingerprint": "sha256:80e4f5cba927544b8e412ae4f82c80749f369cf10f9cdfc792d9320fa260b0d9",
       "files": [
         {
           "path": "291.index.js",
-          "bytes": 1442944,
-          "sha256": "940b1cf31e633e507ebcc12ea244d93becbf06487a56bd3248c1fe2336c89715"
+          "bytes": 1443900,
+          "sha256": "65be68ceaedb57343661c24f799353eb5f73f2c286407b29c43ef68cd0ad6602"
         },
         {
-          "path": "571.index.js",
-          "bytes": 9343747,
-          "sha256": "201a49dc65e34ecb6df27299ebac066015260af035983d8b661a83150861a890"
+          "path": "911.index.js",
+          "bytes": 9514785,
+          "sha256": "4c9e302a2d64507167df30733b47b4763e13ef5d37e2d2c2b5d1fde661827764"
         },
         {
           "path": "cytoscape.min.js",
@@ -30,13 +30,13 @@
         },
         {
           "path": "dependency-license-inventory.json",
-          "bytes": 73975,
-          "sha256": "455f21afecf2505bf997b0ddfc26f3d538e0f8ec8cd59c43e791e5107416b434"
+          "bytes": 73612,
+          "sha256": "3a3d0337f61116fe57c6ef57d9b9741b01451b706c6d3ff5b86aa1a7892b4895"
         },
         {
           "path": "index.js",
           "bytes": 3939,
-          "sha256": "fe4b212ef78fdfc3599b644940b1ae17a949065905c1fdc6ba7a4aa1ca220d88"
+          "sha256": "2ff1273b35c6e75ed4739dba58f6ef8868a55e23ba164cfa2768e124bb6ee6d8"
         },
         {
           "path": "libpg-query.wasm",
@@ -70,25 +70,25 @@
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
-          "bytes": 3212,
-          "sha256": "dc0f7c97f415f1195726b93ef45c18c3b2816ca7498076688c741b27ab271928"
+          "bytes": 3180,
+          "sha256": "5fabc56b59e0df662468b8ee3dbe797b1ff5375a5254c662b897a06b918945f4"
         }
       ]
     },
     "gitlab": {
       "directory": "gitlab-dist",
       "fileCount": 12,
-      "fingerprint": "sha256:00ed4805ddde5aaec2e1705add0af6a8aee8159b5ae7faa4f78e438882d3589c",
+      "fingerprint": "sha256:59d496d8295d00ad63a69258e651f6c8bf49ef2e783224fd5db540304d805cec",
       "files": [
         {
-          "path": "571.index.js",
-          "bytes": 9343747,
-          "sha256": "201a49dc65e34ecb6df27299ebac066015260af035983d8b661a83150861a890"
+          "path": "833.index.js",
+          "bytes": 1443703,
+          "sha256": "41af029f327dc6a046e46a4d7d2fa90bca66b2b5ef54d7e664824981bdbabecd"
         },
         {
-          "path": "833.index.js",
-          "bytes": 1442744,
-          "sha256": "4ea281f9ee3aac1cb4c8c48feb042ec1533158c1ab973c8fe0bf009f950fb9a6"
+          "path": "911.index.js",
+          "bytes": 9514785,
+          "sha256": "4c9e302a2d64507167df30733b47b4763e13ef5d37e2d2c2b5d1fde661827764"
         },
         {
           "path": "cytoscape.min.js",
@@ -97,13 +97,13 @@
         },
         {
           "path": "dependency-license-inventory.json",
-          "bytes": 73975,
-          "sha256": "455f21afecf2505bf997b0ddfc26f3d538e0f8ec8cd59c43e791e5107416b434"
+          "bytes": 73612,
+          "sha256": "3a3d0337f61116fe57c6ef57d9b9741b01451b706c6d3ff5b86aa1a7892b4895"
         },
         {
           "path": "index.js",
           "bytes": 3958,
-          "sha256": "20d7ac6eb6d288ff3425d3a47895d7f599dca24c1369c00b511b18cb8c3bab07"
+          "sha256": "0bf7b484e97d5eae0418bd6e1f6facae0069337b1f4a29a1554c6ad8d515b3aa"
         },
         {
           "path": "libpg-query.wasm",
@@ -137,8 +137,8 @@
         },
         {
           "path": "THIRD_PARTY_NOTICES.md",
-          "bytes": 3212,
-          "sha256": "dc0f7c97f415f1195726b93ef45c18c3b2816ca7498076688c741b27ab271928"
+          "bytes": 3180,
+          "sha256": "5fabc56b59e0df662468b8ee3dbe797b1ff5375a5254c662b897a06b918945f4"
         }
       ]
     }
@@ -198,14 +198,14 @@
     }
   ],
   "npmPackageManifest": {
-    "path": "packaging/npm/package-contents.json",
+    "path": "packaging/npm/public-package-contents.json",
     "name": "@fakrulauzaie/api-intel",
     "version": "0.1.0-alpha.1",
     "fileCount": 271,
-    "packedBytes": 432404,
-    "unpackedBytes": 2354002,
-    "shasum": "b9711c01d9e8b3b590db41165591e8d3617f58a7",
-    "integrity": "sha512-9JSLnDqtBy7zmVWlGXCK454yt6qoE12oCDdVBYqaDaMK4xHX8n/wU7xzHeN9mruFDB4+kO1LHCFoA2dt1xjUHQ=="
+    "packedBytes": 432392,
+    "unpackedBytes": 2353655,
+    "shasum": "086404c28dbfef7d652777f699ec809690827330",
+    "integrity": "sha512-zrp2DWD2vcshdVbLwP4xNrudnjmFIIzxGkpMNzy9Mxh4rL813/tzl5LW6TwsQpAguKkmaYhoVEdGhFgJMJHdvQ=="
   },
   "container": {
     "dockerfile": "packaging/gitlab/Dockerfile",

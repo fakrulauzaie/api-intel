@@ -1,22 +1,22 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-09-12",
+  "generatedAt": "2026-12-30",
   "package": {
     "name": "@fakrulauzaie/api-intel",
     "version": "0.1.0-alpha.1",
     "filename": "fakrulauzaie-api-intel-0.1.0-alpha.1.tgz",
     "fileCount": 271,
-    "packedBytes": 432416,
-    "unpackedBytes": 2354050,
-    "shasum": "69216bfccb12d06bbe2d57fe2a5a90f775489b73",
-    "integrity": "sha512-1tUiS3lJmYqB1Ay8100RgshLhNQDFet/1ez7KVyYOexX7cUVT/Js2HGZodzauKD+4BIivpZMxXKTIh+fVcUTjg=="
+    "packedBytes": 432392,
+    "unpackedBytes": 2353655,
+    "shasum": "086404c28dbfef7d652777f699ec809690827330",
+    "integrity": "sha512-zrp2DWD2vcshdVbLwP4xNrudnjmFIIzxGkpMNzy9Mxh4rL813/tzl5LW6TwsQpAguKkmaYhoVEdGhFgJMJHdvQ=="
   },
   "environment": {
     "platform": "win32",
     "architecture": "x64",
     "node": "v22.13.1",
     "npm": "10.9.2",
-    "pnpm": "11.21.0"
+    "pnpm": "11.19.0"
   },
   "isolation": {
     "consumerLocation": "operating_system_temporary_directory",
@@ -148,7 +148,7 @@
     },
     {
       "manager": "pnpm",
-      "version": "11.21.0",
+      "version": "11.19.0",
       "installScriptsExecuted": false,
       "consumerRootOutsideSourceWorkspace": true,
       "runtimePathsOutsideSourceWorkspace": true,
